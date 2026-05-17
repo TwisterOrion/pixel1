@@ -1,0 +1,286 @@
+/**
+ * Dragon Arena - Main Scripts
+ * Компьютерный клуб - интерактив сайта
+ */
+
+/**
+ * Автоматическая подсветка активной страницы в навигации
+ */
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname;
+  const navLinks = document.querySelectorAll(".nav a");
+
+  navLinks.forEach((link) => {
+    link.classList.remove("nav-active");
+
+    // link.pathname автоматически возвращает только путь (без домена, якорей и параметров)
+    const linkPath = link.pathname;
+
+    // Нормализуем: убираем конечный слеш, который Django добавляет по умолчанию
+    const currentNorm = currentPath.replace(/\/$/, "") || "/";
+    const linkNorm = linkPath.replace(/\/$/, "") || "/";
+
+    if (currentNorm === linkNorm) {
+      link.classList.add("nav-active");
+    }
+  });
+});
+
+// Ждём полной загрузки DOM перед выполнением
+document.addEventListener("DOMContentLoaded", () => {
+  // ===== 1. HEADER: эффект при скролле =====
+  const header = document.getElementById("header");
+  if (header) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        header.classList.toggle("scrolled", window.scrollY > 50);
+      },
+      { passive: true },
+    );
+  }
+
+  // ===== 2. МОБИЛЬНОЕ МЕНЮ =====
+  const hamburger = document.getElementById("hamburger");
+  const nav = document.getElementById("nav");
+
+  if (hamburger && nav) {
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      nav.classList.toggle("open");
+      // Блокируем прокрутку фона при открытом меню
+      document.body.style.overflow = nav.classList.contains("open")
+        ? "hidden"
+        : "";
+    });
+
+    // Закрываем меню при клике на ссылку
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        hamburger.classList.remove("active");
+        nav.classList.remove("open");
+        document.body.style.overflow = "";
+      });
+    });
+
+    // Закрываем меню при клике вне его
+    document.addEventListener("click", (e) => {
+      if (
+        nav.classList.contains("open") &&
+        !nav.contains(e.target) &&
+        !hamburger.contains(e.target)
+      ) {
+        hamburger.classList.remove("active");
+        nav.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  // ===== 3. АНИМАЦИЯ ПОЯВЛЕНИЯ (.reveal) =====
+  // Проверяем поддержку IntersectionObserver
+  if ("IntersectionObserver" in window) {
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            // После появления можно отключить наблюдение для оптимизации
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1, // Срабатывает, когда видно 10% элемента
+        rootMargin: "0px 0px -50px 0px", // Чуть раньше появления вьюпорта
+      },
+    );
+
+    revealElements.forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    console.log(
+      `✅ Анимация .reveal подключена для ${revealElements.length} элементов`,
+    );
+  } else {
+    // Фолбэк для старых браузеров: показываем всё сразу
+    document.querySelectorAll(".reveal").forEach((el) => {
+      el.classList.add("visible");
+    });
+    console.warn(
+      "⚠️ IntersectionObserver не поддерживается, анимации отключены",
+    );
+  }
+
+  // ===== 4. ФОРМА БРОНИРОВАНИЯ =====
+  const bookingForm = document.getElementById("bookingForm");
+  const successModal = document.getElementById("successModal");
+  const modalClose = document.getElementById("modalClose");
+
+  if (bookingForm) {
+    // Установка минимальной даты = сегодня
+    const dateInput = bookingForm.querySelector('input[type="date"]');
+    if (dateInput) {
+      const today = new Date().toISOString().split("T")[0];
+      dateInput.min = today;
+      dateInput.value = today;
+    }
+
+    // Установка времени по умолчанию
+    const timeInput = bookingForm.querySelector('input[type="time"]');
+    if (timeInput) {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      timeInput.value = `${hours}:${minutes}`;
+    }
+
+    // Обработка отправки формы
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // Здесь можно добавить AJAX-отправку на сервер
+      // fetch('/api/booking', { method: 'POST', body: new FormData(bookingForm) })
+
+      // Пока просто показываем модальное окно
+      if (successModal) {
+        successModal.classList.add("active");
+      }
+      bookingForm.reset();
+    });
+  }
+
+  // Закрытие модального окна
+  if (modalClose && successModal) {
+    modalClose.addEventListener("click", () => {
+      successModal.classList.remove("active");
+    });
+  }
+
+  if (successModal) {
+    // Закрытие по клику вне окна
+    successModal.addEventListener("click", (e) => {
+      if (e.target === successModal) {
+        successModal.classList.remove("active");
+      }
+    });
+
+    // Закрытие по Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && successModal.classList.contains("active")) {
+        successModal.classList.remove("active");
+      }
+    });
+  }
+
+  // ===== 5. ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ =====
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      // Пропускаем, если ссылка только на #
+      if (href === "#") return;
+
+      e.preventDefault();
+      const target = document.querySelector(href);
+
+      if (target) {
+        // Учитываем высоту фиксированного хедера
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition =
+          elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth",
+        });
+      }
+    });
+  });
+
+  // ===== 6. АНИМАЦИЯ СЧЁТЧИКОВ В HERO =====
+  const statNumbers = document.querySelectorAll(".hero-stat-number");
+
+  if (statNumbers.length > 0 && "IntersectionObserver" in window) {
+    const animateCounter = (element) => {
+      const text = element.textContent.trim();
+      // Обрабатываем числа с "+" в конце (например, "50+")
+      const match = text.match(/^(\d+)(\+?)$/);
+      if (!match) return;
+
+      const num = parseInt(match[1]);
+      const suffix = match[2] || "";
+      let current = 0;
+      const increment = Math.ceil(num / 30);
+      const duration = 1000; // 1 секунда
+      const stepTime = duration / (num / increment);
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= num) {
+          current = num;
+          clearInterval(timer);
+        }
+        element.textContent = current + suffix;
+      }, stepTime);
+    };
+
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 },
+    );
+
+    statNumbers.forEach((el) => counterObserver.observe(el));
+  }
+
+  // ===== 7. КНОПКА КОРЗИНЫ (заглушка) =====
+  const cartBtn = document.getElementById("cartBtn");
+  if (cartBtn) {
+    cartBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      alert(
+        '🛒 Раздел "Мерч" в разработке! Скоро здесь появятся футболки, кружки и стикеры с логотипом Dragon Arena.',
+      );
+    });
+  }
+
+  // ===== 8. PARTICLES В HERO (декоративные частицы) =====
+  const particlesContainer = document.getElementById("particles");
+  if (particlesContainer) {
+    const particleCount = 25;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+
+      // Случайные параметры
+      const size = 2 + Math.random() * 3;
+      const left = Math.random() * 100;
+      const delay = Math.random() * 6;
+      const duration = 4 + Math.random() * 4;
+
+      particle.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${left}%;
+                animation-delay: ${delay}s;
+                animation-duration: ${duration}s;
+            `;
+
+      particlesContainer.appendChild(particle);
+    }
+  }
+
+  // Лог подтверждения загрузки
+  console.log("🎮 Dragon Arena scripts loaded successfully");
+});

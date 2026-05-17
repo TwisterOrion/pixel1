@@ -1,0 +1,205 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static "deps/css/style.css" %}">
+    {% block css %}
+    
+    {% endblock %}
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static "deps/favicon/apple-touch-icon.png" %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static "deps/favicon/favicon-32x32.png" %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static "deps/favicon/favicon-16x16.png" %}">
+    <link rel="manifest" href="{% static "deps/favicon/site.webmanifest" %}">
+
+    <script src="{% static "deps/js/scripts.js" %}" defer></script>
+    {% block js %}
+    
+    {% endblock %}
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="{% url "main:index" %}" class="logo">
+                <img src="https://image.qwenlm.ai/public_source/a11a7a9e-6af7-46f8-bcac-9db4c4a0f0a5/12b84dfbe-b6a2-4456-8ac3-5b7b7e689a46.png"
+                    alt="Dragon Arena Logo">
+                <span class="logo-text">Dragon Arena</span>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="{% url "main:about" %}">О нас</a>
+                <a href="news.html">Новости</a>
+                <a href="{% url "main:pricing" %}">Тарифы</a>
+                <a href="booking.html">Бронь</a>
+                <a href="galery.html">Галерея</a>
+                <a href="shop.html">Витрина</a>
+            </nav>
+
+        {% comment %} {# === СЕРВЕРНАЯ ЛОГИКА АВТОРИЗАЦИИ === #}
+            {% if user.is_authenticated %}
+                <!-- Состояние: АВТОРИЗОВАН -->
+                <div class="user-dropdown">
+                    <button class="user-dropdown-toggle" id="userDropdownToggle">
+                        <span class="user-avatar-mini">
+                            {% if user.profile.avatar %}
+                                <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}">
+                            {% else %}
+                                👤
+                            {% endif %}
+                        </span>
+                        <span class="user-name">{{ user.first_name|default:user.username }}</span>
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <a href="{% url 'profile' %}" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Личный кабинет
+                        </a>
+                        
+                        {# Пункт только для админов #}
+                        {% comment %} {% if user.is_staff or user.is_superuser %} {% endcomment %}
+                        {% comment %} <a href="{% url 'admin:index' %}" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                            Админ панель
+                        </a>
+                        {% endif %}
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        {# Выход через POST-форму для защиты от CSRF #}
+                        <form method="post" action="{% url 'logout' %}" class="dropdown-logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-item dropdown-logout">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Выйти
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% else %} {% endcomment %} 
+                <!-- Состояние: ГОСТЬ -->
+                <a href="#" class="btn btn-primary auth-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 30px; height: 30px; margin-right: 8px;">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Login
+                </a>
+            {% comment %} {% endif %} {% endcomment %}
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {% block content %} {% endblock %}
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="https://image.qwenlm.ai/public_source/a11a7a9e-6af7-46f8-bcac-9db4c4a0f0a5/12b84dfbe-b6a2-4456-8ac3-5b7b7e689a46.png"
+                            alt="Dragon Arena Logo">
+                        <span class="logo-text">Dragon Arena</span>
+                    </a>
+                    <p>Премиальный компьютерный клуб с лучшим оборудованием и атмосферой настоящего киберспорта в центре
+                        города.</p>
+                    <div class="footer-socials">
+                        <div class="footer-social">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 5L2 12.5l7 1M21 5l-7.5 14.5L9 13.5M21 5L9 13.5" />
+                            </svg>
+                        </div>
+                        <div class="footer-social">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg>
+                        </div>
+                        <div class="footer-social">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </div>
+                        <div class="footer-social">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z" />
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#hero">Главная</a></li>
+                        <li><a href="#features">Услуги</a></li>
+                        <li><a href="#zones">Зоны</a></li>
+                        <li><a href="#pricing">Тарифы</a></li>
+                        <li><a href="#gallery">Галерея</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="#">Игровые места</a></li>
+                        <li><a href="#">Турниры</a></li>
+                        <li><a href="#">Стриминг</a></li>
+                        <li><a href="#">День рождения</a></li>
+                        <li><a href="#">Корпоративы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="tel:+78001234567">+7 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@dragonarena.ru">info@dragonarena.ru</a></li>
+                        <li><a href="#">ул. Кибернетическая, 42</a></li>
+                        <li><a href="#">Москва, Россия</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 Dragon Arena. Все права защищены.</span>
+                <span>Сделано с 💜 для геймеров</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-bg-image"></div>
+        </div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-visual-glow"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    NEXT-GEN <span class="highlight">GAMING</span><br>ARENA
+                </h1>
+                <p class="hero-subtitle">
+                    Премиальный компьютерный клуб с топовым железом, атмосферой настоящего киберспорта и удобной
+                    системой бронирования мест онлайн.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary btn-large">Забронировать место</a>
+                    <a href="#zones" class="btn btn-outline btn-large">Наши зоны</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="hero-stat-number">50+</div>
+                        <div class="hero-stat-label">Игровых мест</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-number">RTX</div>
+                        <div class="hero-stat-label">4090 видеокарты</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-number">244</div>
+                        <div class="hero-stat-label">Гц мониторы</div>
+                    </div>
+                    <div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/PlayStation_5_logo_and_wordmark.svg/1280px-PlayStation_5_logo_and_wordmark.svg.png"
+                            alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST NEWS -->
+    <section></section>
+
+    <!-- ZONES -->
+    <section class="zones" id="zones">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Зоны клуба</div>
+                <h2 class="section-title">Выберите свою арену</h2>
+                <p class="section-subtitle">Три игровых зоны с разным уровнем комфорта и оборудования</p>
+            </div>
+            <div class="zones-grid">
+                <div class="zone-card reveal">
+                    <div class="zone-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600&q=80"
+                            alt="Standard Zone" class="zone-image">
+                        <div class="zone-badge">Стандарт</div>
+                    </div>
+                    <div class="zone-content">
+                        <h3 class="zone-title">Standard Zone</h3>
+                        <p class="zone-desc">30 игровых мест с мощными конфигурациями для комфортной игры</p>
+                        <div class="zone-specs">
+                            <span class="zone-spec">RTX 4070</span>
+                            <span class="zone-spec">i5-13600K</span>
+                            <span class="zone-spec">165Hz</span>
+                            <span class="zone-spec">27"</span>
+                        </div>
+                        <div class="zone-price">
+                            <span class="zone-price-value">150 ₽</span>
+                            <span class="zone-price-unit">/ час</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="zone-card reveal">
+                    <div class="zone-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600&q=80"
+                            alt="Pro Zone" class="zone-image">
+                        <div class="zone-badge">Pro</div>
+                    </div>
+                    <div class="zone-content">
+                        <h3 class="zone-title">Pro Zone</h3>
+                        <p class="zone-desc">15 мест с премиальным железом и периферией для требовательных игроков</p>
+                        <div class="zone-specs">
+                            <span class="zone-spec">RTX 4080</span>
+                            <span class="zone-spec">i7-13700K</span>
+                            <span class="zone-spec">244Hz</span>
+                            <span class="zone-spec">32"</span>
+                        </div>
+                        <div class="zone-price">
+                            <span class="zone-price-value">250 ₽</span>
+                            <span class="zone-price-unit">/ час</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="zone-card reveal">
+                    <div class="zone-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=600&q=80"
+                            alt="VIP Zone" class="zone-image">
+                        <div class="zone-badge">VIP</div>
+                    </div>
+                    <div class="zone-content">
+                        <h3 class="zone-title">VIP Zone</h3>
+                        <p class="zone-desc">5 приватных комнат с топовым оборудованием, диванами и напитками</p>
+                        <div class="zone-specs">
+                            <span class="zone-spec">RTX 4090</span>
+                            <span class="zone-spec">i9-13900K</span>
+                            <span class="zone-spec">360Hz</span>
+                            <span class="zone-spec">49"</span>
+                        </div>
+                        <div class="zone-price">
+                            <span class="zone-price-value">450 ₽</span>
+                            <span class="zone-price-unit">/ час</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Галерея</div>
+                <h2 class="section-title">Наш клуб в деталях</h2>
+                <p class="section-subtitle">Посмотрите атмосферу Dragon Arena</p>
+            </div>
+            <div class="gallery-grid reveal">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80" alt="Gaming setup">
+                    <div class="gallery-overlay"><span>Игровой зал</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600&q=80"
+                        alt="RGB lighting">
+                    <div class="gallery-overlay"><span>RGB подсветка</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=600&q=80"
+                        alt="Tournament area">
+                    <div class="gallery-overlay"><span>Турнирная зона</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600&q=80"
+                        alt="Console gaming">
+                    <div class="gallery-overlay"><span>Консольная зона</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=600&q=80" alt="Lounge area">
+                    <div class="gallery-overlay"><span>Лаунж</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2 class="cta-title">Готовы к игре?</h2>
+                <p class="cta-subtitle">Забронируйте место прямо сейчас и получите скидку 10% на первый визит</p>
+                <div class="cta-buttons">
+                    <a href="#booking" class="btn btn-primary btn-large">Забронировать со скидкой</a>
+                    <a href="tel:+78001234567" class="btn btn-outline btn-large">Позвонить нам</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
