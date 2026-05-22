@@ -1,0 +1,86 @@
+[
+  {
+    "model": "news.news",
+    "pk": 1,
+    "fields": {
+      "title": "Турниры июня: расписание и призовые",
+      "slug": "turniry-iyunya-raspisanie-i-prizovye",
+      "image": "news_images/photo-1511882150382-421056c89033_iwSmBjU.jfif",
+      "excerpt": "Полное расписание турниров на июнь: CS2, Dota 2, Valorant и Fortnite. Регистрация уже открыта!",
+      "content": "Здесь когда-нибудь что-нибудь появится",
+      "time_create": "2026-05-19T14:35:38.093Z",
+      "tag_category": 2,
+      "category": 2
+    }
+  },
+  {
+    "model": "news.news",
+    "pk": 2,
+    "fields": {
+      "title": "Обновление оборудования: RTX 5090 уже в клубе",
+      "slug": "obnovlenie-oborudovaniya-rtx-5090-uzhe-v-klube",
+      "image": "news_images/photo-1593305841991-05c297ba4575.jfif",
+      "excerpt": "Мы обновили все компьютеры в VIP-зоне до новейших RTX 5090. Приходите тестировать первыми!",
+      "content": "",
+      "time_create": "2026-05-19T14:37:09.094Z",
+      "tag_category": 3,
+      "category": 3
+    }
+  },
+  {
+    "model": "news.news",
+    "pk": 3,
+    "fields": {
+      "title": "Dragon Arena открывает новую зону для стримеров",
+      "slug": "dragon-arena-otkryvaet-novuyu-zonu-dlya-strimerov",
+      "image": "news_images/photo-1612287230202-1ff1d85d1bdf.jfif",
+      "excerpt": "Специально оборудованные комнаты с профессиональным светом и звуком для контент-мейкеров.",
+      "content": "",
+      "time_create": "2026-05-19T14:38:36.443Z",
+      "tag_category": 2,
+      "category": 2
+    }
+  },
+  {
+    "model": "news.news",
+    "pk": 4,
+    "fields": {
+      "title": "Ночной пакет: играй с 23:00 до 07:00 за 600 ₽",
+      "slug": "nochnoj-paket-igraj-s-2300-do-0700-za-600",
+      "image": "news_images/photo-1598550476439-6847785fcea6.jfif",
+      "excerpt": "Новый ночной тариф для настоящих геймеров. 8 часов игры по специальной цене в любой зоне.",
+      "content": "",
+      "time_create": "2026-05-19T14:39:05.051Z",
+      "tag_category": 4,
+      "category": 4
+    }
+  },
+  {
+    "model": "news.news",
+    "pk": 5,
+    "fields": {
+      "title": "День рождения клуба: скидки и подарки",
+      "slug": "den-rozhdeniya-kluba-skidki-i-podarki",
+      "image": "news_images/photo-1560419015-7c427e8ae5ba.jfif",
+      "excerpt": "Нам исполняется 2 года! Скидка 50% на все зоны, розыгрыш призов и праздничная программа.",
+      "content": "",
+      "time_create": "2026-05-19T14:39:28.694Z",
+      "tag_category": 2,
+      "category": 2
+    }
+  },
+  {
+    "model": "news.news",
+    "pk": 6,
+    "fields": {
+      "title": "Новое меню в баре: энергетические коктейли",
+      "slug": "novoe-menyu-v-bare-energeticheskie-koktejli",
+      "image": "news_images/photo-1542751110-97427bbecf20.jfif",
+      "excerpt": "Попробуйте наши фирменные напитки: Dragon Energy, Purple Haze иBlue Frost для максимального заряда.",
+      "content": "",
+      "time_create": "2026-05-19T14:42:19.738Z",
+      "tag_category": 3,
+      "category": 3
+    }
+  }
+]

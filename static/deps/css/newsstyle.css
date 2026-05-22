@@ -1,0 +1,460 @@
+/* ============================================
+   📰 NEWS PAGE — СТРАНИЦА НОВОСТЕЙ
+   ============================================ */
+/* ============================================
+   DRAGON ARENA — NEWS PAGE STYLES
+   ============================================ */
+
+/* ===== NAV ACTIVE STATE ===== */
+.nav-active {
+    color: var(--text-white) !important;
+}
+
+.nav-active::after {
+    width: 100% !important;
+}
+
+/* ===== NEWS HERO ===== */
+.news-hero {
+    min-height: 5vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 120px;
+}
+
+.news-hero .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.news-hero .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(124, 58, 237, 0.2) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(10, 10, 26, 0.5) 0%, rgba(10, 10, 26, 0.95) 100%);
+    z-index: 1;
+}
+
+.news-hero .hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920&q=80') center/cover no-repeat;
+    opacity: 0.2;
+    filter: blur(3px) hue-rotate(220deg);
+}
+
+.news-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.news-hero .hero-badge {
+    animation: fadeInUp 0.8s ease;
+}
+
+.news-hero .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.news-hero .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    line-height: 1.7;
+    max-width: 500px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+/* ===== NEWS SECTION ===== */
+.news-section {
+    padding: 20px 0 120px;
+}
+
+/* ===== FEATURED NEWS ===== */
+.featured-news {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0;
+    background: var(--bg-card);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 48px;
+    transition: all 0.4s ease;
+}
+
+.featured-news:hover {
+    border-color: rgba(124, 58, 237, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), var(--glow-purple);
+    transform: translateY(-2px);
+}
+
+.featured-news-image {
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+}
+
+.featured-news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    filter: brightness(0.7) saturate(0.8);
+}
+
+.featured-news:hover .featured-news-image img {
+    transform: scale(1.05);
+    filter: brightness(0.8) saturate(1);
+}
+
+.featured-news-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 40%, var(--bg-card) 100%);
+}
+
+.featured-news-date {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    text-align: center;
+    background: rgba(10, 10, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 70px;
+}
+
+.featured-date-day {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    line-height: 1;
+}
+
+.featured-date-month {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-gray);
+    margin-top: 2px;
+}
+
+.featured-news-content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.featured-news-title {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.featured-news-excerpt {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+
+/* ===== NEWS GRID ===== */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+/* ===== NEWS CARD ===== */
+.news-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Срезанный угол как на референсе */
+.news-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--bg-dark);
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    transition: all 0.4s ease;
+    z-index: 2;
+}
+
+.news-card:hover::after {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+}
+
+.news-card:hover {
+    border-color: rgba(124, 58, 237, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.news-card-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.news-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    filter: brightness(0.65) saturate(0.7);
+}
+
+.news-card:hover .news-card-image img {
+    transform: scale(1.08);
+    filter: brightness(0.8) saturate(1);
+}
+
+/* Дата на карточке */
+.news-card-date {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    text-align: center;
+    background: rgba(10, 10, 26, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 65px;
+    z-index: 1;
+}
+
+.news-date-day {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    line-height: 1;
+}
+
+.news-date-month {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-gray);
+    margin-top: 2px;
+}
+
+/* ===== NEWS FILTERS SECTION ===== */
+.news-filters-section {
+    padding: 0 0 40px;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+    margin-bottom: 48px;
+}
+
+.news-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.news-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 10px 24px;
+    background: rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 8px;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.news-filter-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+
+.news-filter-btn:hover {
+    background: rgba(124, 58, 237, 0.15);
+    border-color: rgba(124, 58, 237, 0.4);
+    color: var(--text-white);
+    transform: translateY(-2px);
+}
+
+.news-filter-btn.active {
+    background: var(--gradient-btn);
+    border-color: transparent;
+    color: var(--text-white);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+
+/* ===== NEWS CARD HIDDEN STATE ===== */
+.news-grid {
+    margin-top: 40px;
+}
+
+
+.news-card {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.news-card.is-hidden {
+    opacity: 0 !important;
+    pointer-events: none;
+    position: absolute; /* Убираем из потока, но не ломаем grid */
+    visibility: hidden;
+}
+
+/* Тело карточки */
+.news-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: linear-gradient(180deg, var(--bg-card) 0%, rgba(18, 18, 42, 0.95) 100%);
+}
+
+/* Теги новостей */
+.news-tag {
+    display: inline-block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    width: fit-content;
+}
+
+.tag-major { background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+.tag-update { background: rgba(37, 99, 235, 0.15); color: var(--secondary-light); border: 1px solid rgba(37, 99, 235, 0.3); }
+.tag-event { background: rgba(34, 197, 94, 0.15); color: #22C55E; border: 1px solid rgba(34, 197, 94, 0.3); }
+.tag-promo { background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+.news-card-title {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.news-card:hover .news-card-title {
+    color: var(--primary-light);
+}
+
+.news-card-excerpt {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* Ссылка "Читать далее" */
+.news-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-gray);
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.news-read-more svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+}
+
+.news-read-more:hover {
+    color: var(--primary-light);
+}
+
+.news-read-more:hover svg {
+    transform: translateX(4px);
+}
+
+/* ===== LOAD MORE ===== */
+.news-load-more {
+    text-align: center;
+}
+
+.news-load-more .btn {
+    min-width: 220px;
+}
+
+/* ===== CTA on news page ===== */
+.news-section + .cta {
+    padding-top: 80px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .featured-news { grid-template-columns: 1fr; }
+    .featured-news-image { min-height: 280px; }
+    .featured-news-overlay { background: linear-gradient(to top, var(--bg-card) 0%, transparent 60%); }
+    .news-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .news-hero { min-height: 40vh; }
+    .news-hero .hero-title { font-size: 2rem; }
+    .news-section { padding: 60px 0 80px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .featured-news-content { padding: 24px; }
+    .featured-news-title { font-size: 1.3rem; }
+    .news-card-image { height: 180px; }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "model": "news.categories",
+    "pk": 1,
+    "fields": {
+      "name": "Все новости",
+      "category_image": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" /><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" /><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" /><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" />",
+      "slug": "vse-novosti"
+    }
+  },
+  {
+    "model": "news.categories",
+    "pk": 2,
+    "fields": {
+      "name": "События",
+      "category_image": "<polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\" />",
+      "slug": "sobytiya"
+    }
+  },
+  {
+    "model": "news.categories",
+    "pk": 3,
+    "fields": {
+      "name": "Обновления",
+      "category_image": "<polyline points=\"23 4 23 10 17 10\" /><path d=\"M20.49 15a9 9 0 11-2.12-9.36L23 10\" />",
+      "slug": "obnovleniya"
+    }
+  },
+  {
+    "model": "news.categories",
+    "pk": 4,
+    "fields": {
+      "name": "Акции",
+      "category_image": "<path d=\"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><path d=\"M23 21v-2a4 4 0 00-3-3.87\" /><path d=\"M16 3.13a4 4 0 010 7.75\" />",
+      "slug": "akcii"
+    }
+  }
+]

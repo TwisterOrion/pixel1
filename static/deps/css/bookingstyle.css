@@ -1,0 +1,244 @@
+/* ============================================
+   📅 BOOKING PAGE — СТРАНИЦА БРОНИРОВАНИЯ
+   ============================================ */
+/* ============================================
+   DRAGON ARENA — BOOKING PAGE STYLES
+   ============================================ */
+
+.booking-section {
+    padding: 120px 0 80px;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: 
+        radial-gradient(ellipse 50% 40% at 50% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+        var(--bg-dark);
+}
+
+.booking-wrapper {
+    width: 100%;
+    max-width: 700px;
+    position: relative;
+}
+
+/* State Toggle */
+.booking-state {
+    display: none;
+    animation: fadeInBooking 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.booking-state.active {
+    display: block;
+}
+
+@keyframes fadeInBooking {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== AUTH PROMPT STATE ===== */
+.auth-prompt-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.auth-prompt-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    background: rgba(124, 58, 237, 0.1);
+    border: 2px solid rgba(124, 58, 237, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-prompt-icon svg {
+    width: 36px;
+    height: 36px;
+    stroke: var(--primary-light);
+    fill: none;
+    stroke-width: 1.5;
+}
+
+.auth-prompt-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.auth-prompt-text {
+    font-size: 1rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.auth-prompt-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.auth-prompt-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-prompt-back:hover {
+    color: var(--primary-light);
+}
+
+/* ===== LOGGED IN FORM STATE ===== */
+.booking-header {
+    margin-bottom: 32px;
+}
+
+.booking-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.booking-greeting {
+    font-size: 1rem;
+    color: var(--text-gray);
+}
+
+.booking-greeting span {
+    color: var(--primary-light);
+    font-weight: 600;
+}
+
+.booking-form {
+    background: var(--bg-card);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+}
+
+.form-input, .form-select {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(10, 10, 26, 0.6);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 8px;
+    color: var(--text-white);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-input:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+}
+
+.form-select option {
+    background: var(--bg-card);
+    color: var(--text-white);
+}
+
+textarea.form-input {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.booking-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.booking-summary span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.form-submit {
+    width: 100%;
+}
+
+/* Modal adjustments for booking */
+#bookingSuccessModal .modal {
+    max-width: 450px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .auth-prompt-card { padding: 32px 24px; }
+    .booking-form { padding: 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .auth-prompt-actions { flex-direction: column; }
+    .auth-prompt-actions .btn { width: 100%; }
+}
+
+.booking-anim {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.booking-anim.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

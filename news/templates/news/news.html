@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+{% load dict_tags %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static "deps/css/newsstyle.css" %}">
+{% endblock %}
+
+{% block content %}
+    <!-- NEWS HERO -->
+    <section class="news-hero">
+        <div class="hero-bg">
+            <div class="hero-bg-image"></div>
+        </div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="container">
+            <div class="news-hero-content">
+                <h1 class="hero-title">
+                    НОВОСТИ <span class="highlight">DRAGON</span><br>ARENA
+                </h1>
+                <p class="hero-subtitle">
+                    Следите за последними событиями, турнирами и обновлениями нашего клуба
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS SECTION -->
+    <section class="news-section">
+        <div class="container">
+        
+            <!-- FEATURED NEWS -->
+            {% if main_news.tag_category.name_en == 'major' %}
+                <div class="featured-news reveal">
+                    <div class="featured-news-image">
+                        <img src="{{ main_news.image.url }}"
+                            alt="Featured news">
+                        <div class="featured-news-overlay">
+                            <div class="featured-news-date">
+                                <span class="featured-date-day">{{ main_news.time_create.day }}</span>
+                                <span class="featured-date-month">{{ main_news.time_create|month_genitive }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-news-content">
+                        <span class="news-tag tag-major">{{ main_news.tag_category.name_ru }}</span>
+                        <h2 class="featured-news-title">{{ main_news.title }}</h2>
+                        <p class="featured-news-excerpt">
+                            {{ main_news.excerpt }}
+                        </p>
+                        <a href="{% url "news:news-page" main_news.slug %}" class="news-read-more">
+                            Читать далее
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- NEWS FILTERS -->
+            <div class="news-filters reveal">
+                {% for category in categories %}
+                    {% comment %} Кнопка button потом будет подсвечена по другому, когда появятся URL {% endcomment %}
+                    {% if category.slug != 'all' %}
+                    <a href="{% url "news:category" category.slug %}" class="news-filter-btn {% if not category.slug %}active{% endif %}" data-filter="all">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            {% comment %} Подготовить миниатюры для категорий {% endcomment %}
+                            {{ category.category_image|safe }}
+                        </svg>
+                        {{ category.name }}
+                    </a>
+                    {% else %}
+                    <a href="{% url "news:index" %}" class="news-filter-btn active" data-filter="all">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            {% comment %} Подготовить миниатюры для категорий {% endcomment %}
+                            {{ category.category_image|safe }}
+                        </svg>
+                        {{ category.name }}
+                    </a>
+                    {% endif %}
+                {% endfor %}         
+            </div>
+
+            <!-- NEWS GRID -->
+            <div class="news-grid reveal">
+                {% for card in news %}
+                    {% if card.tag_category.name_en != 'major' %}
+                        <article class="news-card reveal" data-category="{{ card.tag_category.name_en }}">
+                            <div class="news-card-image">
+                                <img src="{{ card.image.url }}" alt="News 1">
+                                <div class="news-card-date">
+                                    <span class="news-date-day">{{ card.time_create.day }}</span>
+                                    <span class="news-date-month">{{ card.time_create|month_genitive }}</span>
+                                </div>
+                            </div>
+                            <div class="news-card-body">
+                                <span class="news-tag tag-{{ card.tag_category.name_en }}">{{ card.tag_category.name_ru }}</span>
+                                <h3 class="news-card-title">{{ card.title }}</h3>
+                                <p class="news-card-excerpt">{{ card.excerpt }}</p>
+                                <a href="{% url "news:news-page" card.slug %}" class="news-read-more">
+                                    Читать далее
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                        <polyline points="12 5 19 12 12 19" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </article>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- LOAD MORE -->
+            <div class="news-load-more reveal">
+                <button class="btn btn-outline btn-large" id="loadMoreBtn">
+                    Загрузить ещё
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 18px; height: 18px;">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2 class="cta-title">Хочешь быть в курсе?</h2>
+                <p class="cta-subtitle">Подпишись на рассылку и получай новости о турнирах и акциях первым</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary btn-large">Подписаться на новости</a>
+                    <a href="index.html#booking" class="btn btn-outline btn-large">Забронировать место</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

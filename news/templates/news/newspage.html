@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static "deps/css/newsstyle.css" %}">
+    <link rel="stylesheet" href="{% static "deps/css/universalnewspagestyle.css" %}">
+{% endblock %}
+
+{% block content %}
+    <!-- ARTICLE HERO -->
+    <section class="article-hero">
+        <div class="hero-bg">
+            <div class="hero-bg-image"></div>
+        </div>
+        <div class="container">
+            <div class="article-hero-content">
+                <div class="article-meta">
+                    <!-- МЕНЯЙ КЛАСС ТЕГА ДЛЯ СМЕНЫ ЦВЕТА: tag-promo, tag-update, tag-event, tag-news -->
+                    <span class="news-tag tag-{{ news.tag_category.name_en }}">{{ news.tag_category.name_ru }}</span>
+                    <span class="article-date">{{ news.time_create }}</span>
+                </div>
+                <h1 class="article-title">
+                    {{ news.title }}
+                </h1>
+                <p class="article-excerpt">
+                    {{ news.excerpt }}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE CONTENT -->
+    <section class="article-section">
+        <div class="container">
+            <div class="article-layout reveal">
+
+                <!-- MAIN ARTICLE -->
+                <article class="article-main">
+
+                    <!-- Featured Image -->
+                    <figure class="article-image">
+                        <img src="{{ news.image.url }}"
+                            alt="Article cover">
+                    </figure>
+
+                    <div class="article-body">
+                        <!-- Основной текст -->
+                        <p>
+                            {{ news.content|linebreaks }}
+                        </p>
+
+                        {% comment %} <!-- Универсальный блок выделения -->
+                        <div class="article-highlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            <div>
+                                <strong>Важно:</strong> Регистрация закрывается за 24 часа до начала турнира.
+                            </div>
+                        </div>
+
+                        <h2>Формат проведения</h2>
+                        <ul class="article-list">
+                            <li><span class="list-icon">✓</span> Swiss-система: 5 раундов</li>
+                            <li><span class="list-icon">✓</span> Плей-офф: Top-8 команд</li>
+                            <li><span class="list-icon">✓</span> Формат: BO1 → BO3 → BO5</li>
+                        </ul>
+
+                        <!-- Универсальная таблица -->
+                        <table class="article-table">
+                            <tr>
+                                <td>Место</td>
+                                <td><strong>Приз</strong></td>
+                            </tr>
+                            <tr>
+                                <td>🥇 1 место</td>
+                                <td><strong>250 000 ₽</strong></td>
+                            </tr>
+                            <tr>
+                                <td>🥈 2 место</td>
+                                <td><strong>150 000 ₽</strong></td>
+                            </tr>
+                            <tr>
+                                <td>🥉 3 место</td>
+                                <td><strong>70 000 ₽</strong></td>
+                            </tr>
+                        </table>
+
+                        <blockquote class="article-quote">
+                            <p>«Мы создаём площадку, где каждый матч запоминается надолго. Это праздник киберспорта!»
+                            </p>
+                            <cite>Оргкомитет Dragon Arena</cite>
+                        </blockquote>  {% endcomment %}
+
+                        <!-- Универсальный CTA -->
+                        {% comment %} <div class="article-cta">
+                            <h3>Готов участвовать?</h3>
+                            <a href="index.html#booking" class="btn btn-primary">Зарегистрироваться</a>
+                        </div>
+                    </div> {% endcomment %}
+
+
+                    <!-- Share -->
+                    <div class="promotion-share">
+                        <span class="promotion-share-label">Поделиться:</span>
+                        <div class="share-buttons">
+                            <button class="share-btn share-tg">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M21 5L2 12.5l7 1M21 5l-7.5 14.5L9 13.5M21 5L9 13.5" />
+                                </svg>
+                                Telegram
+                            </button>
+                            <button class="share-btn share-vk">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                                </svg>
+                                VK
+                            </button>
+                        </div>
+
+                        <div class="share-link-wrapper">
+                            <input type="text" class="share-link-input" value="{{ request.build_absolute_uri }}" readonly aria-label="Ссылка на страницу">
+                            <button class="share-btn share-copy" onclick="copyShareLink(this)" title="Копировать ссылку">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                                <span>Копировать</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SIDEBAR -->
+                <aside class="article-sidebar">
+                    <div class="sidebar-widget">
+                        <h3 class="sidebar-title">Читайте также</h3>
+                        <a href="#" class="sidebar-link">
+                            <div class="sidebar-thumb">
+                                <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=200&q=80"
+                                    alt="">
+                            </div>
+                            <div class="sidebar-info">
+                                <span class="sidebar-date">12 июня</span>
+                                <h4 class="sidebar-name">Турниры июня: расписание и призовые</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="sidebar-link">
+                            <div class="sidebar-thumb">
+                                <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=200&q=80"
+                                    alt="">
+                            </div>
+                            <div class="sidebar-info">
+                                <span class="sidebar-date">08 июня</span>
+                                <h4 class="sidebar-name">Обновление оборудования: RTX 5090</h4>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="sidebar-widget sidebar-cta">
+                        <h3 class="sidebar-title">Забронировать</h3>
+                        <p>Приходи в Dragon Arena и испытай атмосферу настоящего киберспорта!</p>
+                        <a href="index.html#booking" class="btn btn-primary btn-sm">Забронировать</a>
+                    </div>
+                </aside>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="article-nav">
+                <a href="{% url "news:index" %}" class="nav-item prev">
+                    <span>Все новости</span>
+                </a>
+            </nav>
+
+        </div>
+    </section>
+{% endblock %}

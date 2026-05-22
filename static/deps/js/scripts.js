@@ -115,6 +115,37 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  // Фильтрация новостей
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".news-filter-btn");
+    const cards = document.querySelectorAll(".news-card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const filter = this.dataset.filter;
+
+        // Переключаем active класс
+        buttons.forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+
+        // Показываем/скрываем карточки через opacity
+        cards.forEach((card) => {
+          const category = card.dataset.category;
+
+          if (filter === "all" || category === filter) {
+            card.classList.remove("is-hidden");
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          } else {
+            card.classList.add("is-hidden");
+            card.style.opacity = "0";
+            card.style.transform = "translateY(10px)";
+          }
+        });
+      });
+    });
+  });
+
   // ===== 4. ФОРМА БРОНИРОВАНИЯ =====
   const bookingForm = document.getElementById("bookingForm");
   const successModal = document.getElementById("successModal");
@@ -284,3 +315,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // Лог подтверждения загрузки
   console.log("🎮 Dragon Arena scripts loaded successfully");
 });
+
+// 
+function copyShareLink(btn) {
+  const input = btn.previousElementSibling;
+
+  // Выделяем текст
+  input.select();
+  input.setSelectionRange(0, 99999); // Для мобильных устройств
+
+  // Копируем в буфер
+  navigator.clipboard
+    .writeText(input.value)
+    .then(() => {
+      // Визуальная обратная связь
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" style="width:16px;height:16px">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span style="color:#22C55E">Скопировано!</span>
+        `;
+
+      // Возвращаем исходное состояние через 2 секунды
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+      }, 2000);
+    })
+    .catch(() => {
+      // Фоллбэк для старых браузеров
+      document.execCommand("copy");
+    });
+}
