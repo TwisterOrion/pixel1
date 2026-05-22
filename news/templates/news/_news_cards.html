@@ -1,0 +1,25 @@
+{% load dict_tags %}
+
+{% for card in news %}
+    <article class="news-card reveal" data-category="{{ card.tag_category.name_en }}">
+        <div class="news-card-image">
+            <img src="{{ card.image.url }}" alt="News 1">
+            <div class="news-card-date">
+                <span class="news-date-day">{{ card.time_create.day }}</span>
+                <span class="news-date-month">{{ card.time_create|month_genitive }}</span>
+            </div>
+        </div>
+        <div class="news-card-body">
+            <span class="news-tag tag-{{ card.tag_category.name_en }}">{{ card.tag_category.name_ru }}</span>
+            <h3 class="news-card-title">{{ card.title }}</h3>
+            <p class="news-card-excerpt">{{ card.excerpt|truncatechars:150 }}</p>
+            <a href="{% url "news:news-page" card.slug %}" class="news-read-more">
+                Читать далее
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg>
+            </a>
+        </div>
+    </article>
+{% endfor %}

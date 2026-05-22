@@ -436,6 +436,38 @@
     min-width: 220px;
 }
 
+/* ЗАГРУЗИТЬ ЕЩЕ */
+.news-load-more-btn {
+    background: transparent;
+    border: 2px solid #8b5cf6;
+    color: #8b5cf6;
+    padding: 15px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.news-load-more-btn:hover {
+    background: #8b5cf6;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.news-load-more-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.news-load-more-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
 /* ===== CTA on news page ===== */
 .news-section + .cta {
     padding-top: 80px;

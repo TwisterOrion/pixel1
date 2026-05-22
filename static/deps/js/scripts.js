@@ -347,3 +347,74 @@ function copyShareLink(btn) {
       document.execCommand("copy");
     });
 }
+
+//Загрузить еще
+document.addEventListener("DOMContentLoaded", function () {
+  const loadMoreBtn = document.getElementById("load-more-btn");
+  const newsContainer = document.getElementById("news-container");
+
+  // Защита от отсутствия элементов на странице
+  if (!loadMoreBtn || !newsContainer) {
+    console.warn("⚠️ Кнопка или контейнер #news-container не найдены.");
+    return;
+  }
+
+  loadMoreBtn.addEventListener("click", function () {
+    const page = parseInt(this.dataset.page) || 1;
+    const url = this.dataset.url;
+    const category = this.dataset.category || "";
+    const btn = this;
+
+    // Формируем URL с параметрами (категория опциональна)
+    let fetchUrl = `${url}?page=${page}`;
+    if (category) {
+      fetchUrl += `&category=${encodeURIComponent(category)}`;
+    }
+
+    // Переключаем кнопку в состояние загрузки
+    btn.disabled = true;
+    btn.innerHTML = "ЗАГРУЗКА...";
+
+    fetch(fetchUrl)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Ошибка сервера: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (!data.html) {
+          throw new Error("Получен пустой HTML");
+        }
+
+        // Безопасная вставка новых карточек
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = data.html;
+
+        while (tempDiv.firstChild) {
+          newsContainer.appendChild(tempDiv.firstChild);
+        }
+
+        // Обновляем состояние кнопки
+        if (data.has_more) {
+          btn.dataset.page = page + 1;
+          btn.disabled = false;
+          btn.innerHTML = "ЗАГРУЗИТЬ ЕЩЁ ▼";
+        } else {
+          // Удаляем кнопку, если новостей больше нет
+          const wrapper = btn.closest(".load-more-container");
+          if (wrapper) wrapper.remove();
+          else btn.remove();
+        }
+
+        //  Если используете библиотеку анимаций (AOS, GSAP, ScrollReveal),
+        // раскомментируйте строку ниже и укажите вашу функцию обновления:
+        // if (typeof AOS !== 'undefined') AOS.refresh();
+      })
+      .catch((error) => {
+        console.error("❌ Ошибка при загрузке:", error);
+        btn.disabled = false;
+        btn.innerHTML = "ОШИБКА ЗАГРУЗКИ";
+      });
+  });
+});

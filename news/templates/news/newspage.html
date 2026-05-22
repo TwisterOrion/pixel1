@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load dict_tags %}
 
 {% block css %}
     <link rel="stylesheet" href="{% static "deps/css/newsstyle.css" %}">
@@ -136,26 +137,18 @@
                 <aside class="article-sidebar">
                     <div class="sidebar-widget">
                         <h3 class="sidebar-title">Читайте также</h3>
-                        <a href="#" class="sidebar-link">
-                            <div class="sidebar-thumb">
-                                <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=200&q=80"
-                                    alt="">
-                            </div>
-                            <div class="sidebar-info">
-                                <span class="sidebar-date">12 июня</span>
-                                <h4 class="sidebar-name">Турниры июня: расписание и призовые</h4>
-                            </div>
-                        </a>
-                        <a href="#" class="sidebar-link">
-                            <div class="sidebar-thumb">
-                                <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=200&q=80"
-                                    alt="">
-                            </div>
-                            <div class="sidebar-info">
-                                <span class="sidebar-date">08 июня</span>
-                                <h4 class="sidebar-name">Обновление оборудования: RTX 5090</h4>
-                            </div>
-                        </a>
+                        {% for card in side_news %}
+                            <a href="{% url "news:news-page" card.slug %}" class="sidebar-link">
+                                <div class="sidebar-thumb">
+                                    <img src="{{ card.image.url }}"
+                                        alt="">
+                                </div>
+                                <div class="sidebar-info">
+                                    <span class="sidebar-date">{{ card.time_create.day }} {{ card.time_create|month_genitive }}</span>
+                                    <h4 class="sidebar-name">{{ card.title }}</h4>
+                                </div>
+                            </a>
+                        {% endfor %}
                     </div>
 
                     <div class="sidebar-widget sidebar-cta">
