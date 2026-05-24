@@ -349,72 +349,81 @@ function copyShareLink(btn) {
 }
 
 //Загрузить еще
-document.addEventListener("DOMContentLoaded", function () {
-  const loadMoreBtn = document.getElementById("load-more-btn");
-  const newsContainer = document.getElementById("news-container");
+// === ФУНКЦИЯ АКТИВАЦИИ АНИМАЦИИ ===
+function activateReveal() {
+    // Находим все .reveal, у которых ещё нет класса .active
+    document.querySelectorAll('.reveal:not(.active)').forEach(el => {
+        // Небольшая задержка для каждого элемента создаёт "каскадный" эффект
+        setTimeout(() => {
+            el.classList.add('active');
+        }, 50); 
+    });
+}
 
-  // Защита от отсутствия элементов на странице
-  if (!loadMoreBtn || !newsContainer) {
-    console.warn("⚠️ Кнопка или контейнер #news-container не найдены.");
-    return;
-  }
+// === ЗАПУСК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ ===
+window.addEventListener('DOMContentLoaded', () => {
+    // Ждём 100мс, чтобы браузер точно отрисовал DOM
+    setTimeout(activateReveal, 100);
+});
 
-  loadMoreBtn.addEventListener("click", function () {
-    const page = parseInt(this.dataset.page) || 1;
-    const url = this.dataset.url;
-    const category = this.dataset.category || "";
-    const btn = this;
+// === ТВОЙ КОД КНОПКИ "ЗАГРУЗИТЬ ЕЩЁ" ===
+document.addEventListener('DOMContentLoaded', function() {
+    const loadMoreBtn = document.getElementById('load-more-btn');
+    const newsContainer = document.getElementById('news-container');
 
-    // Формируем URL с параметрами (категория опциональна)
-    let fetchUrl = `${url}?page=${page}`;
-    if (category) {
-      fetchUrl += `&category=${encodeURIComponent(category)}`;
-    }
+    if (!loadMoreBtn || !newsContainer) return;
 
-    // Переключаем кнопку в состояние загрузки
-    btn.disabled = true;
-    btn.innerHTML = "ЗАГРУЗКА...";
+    loadMoreBtn.addEventListener('click', function() {
+        const page = parseInt(this.dataset.page) || 1;
+        const url = this.dataset.url;
+        const category = this.dataset.category || '';
+        const btn = this;
 
-    fetch(fetchUrl)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Ошибка сервера: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data) => {
-        if (!data.html) {
-          throw new Error("Получен пустой HTML");
-        }
+        let fetchUrl = `${url}?page=${page}`;
+        if (category) fetchUrl += `&category=${encodeURIComponent(category)}`;
 
-        // Безопасная вставка новых карточек
-        const tempDiv = document.createElement("div");
-        tempDiv.innerHTML = data.html;
+        btn.disabled = true;
+        btn.innerHTML = 'ЗАГРУЗКА...';
 
-        while (tempDiv.firstChild) {
-          newsContainer.appendChild(tempDiv.firstChild);
-        }
+        fetch(fetchUrl)
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(data => {
+                if (!data.html) throw new Error('Пустой ответ');
 
-        // Обновляем состояние кнопки
-        if (data.has_more) {
-          btn.dataset.page = page + 1;
-          btn.disabled = false;
-          btn.innerHTML = "ЗАГРУЗИТЬ ЕЩЁ ▼";
-        } else {
-          // Удаляем кнопку, если новостей больше нет
-          const wrapper = btn.closest(".load-more-container");
-          if (wrapper) wrapper.remove();
-          else btn.remove();
-        }
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = data.html;
 
-        //  Если используете библиотеку анимаций (AOS, GSAP, ScrollReveal),
-        // раскомментируйте строку ниже и укажите вашу функцию обновления:
-        // if (typeof AOS !== 'undefined') AOS.refresh();
-      })
-      .catch((error) => {
-        console.error("❌ Ошибка при загрузке:", error);
-        btn.disabled = false;
-        btn.innerHTML = "ОШИБКА ЗАГРУЗКИ";
-      });
-  });
+                // Добавляем класс .reveal новым карточкам ДО вставки в DOM
+                tempDiv.querySelectorAll('.news-card').forEach(card => {
+                    card.classList.add('reveal');
+                });
+
+                // Вставляем в контейнер
+                while (tempDiv.firstChild) {
+                    newsContainer.appendChild(tempDiv.firstChild);
+                }
+
+                // 👇 САМОЕ ВАЖНОЕ: запускаем анимацию для новых элементов
+                setTimeout(activateReveal, 50);
+
+                // Обновляем кнопку
+                if (data.has_more) {
+                    btn.dataset.page = page + 1;
+                    btn.disabled = false;
+                    btn.innerHTML = 'ЗАГРУЗИТЬ ЕЩЁ ▼';
+                } else {
+                    const wrapper = btn.closest('.load-more-container');
+                    if (wrapper) wrapper.remove();
+                    else btn.remove();
+                }
+            })
+            .catch(err => {
+                console.error('Ошибка загрузки:', err);
+                btn.disabled = false;
+                btn.innerHTML = 'ОШИБКА ЗАГРУЗКИ';
+            });
+    });
 });

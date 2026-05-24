@@ -7,13 +7,14 @@ from news.models import Categories, Tag_categories, News
 def news(request):
     categories = Categories.objects.all()
     cat_tags = Tag_categories.objects.all()
-    news = News.objects.all()[:6]
+    news = News.objects.exclude(tag_category__name_en="major")[:6]
 
     try:
         main_news = News.objects.get(tag_category__name_en="major")
         context = {
             "title": "Новости",
             "categories": categories,
+            "current_category": None,
             "cat_tags": cat_tags,
             "news": news,
             "main_news": main_news,
@@ -23,6 +24,7 @@ def news(request):
         context = {
             "title": "Новости",
             "categories": categories,
+            "current_category": None,
             "cat_tags": cat_tags,
             "news": news,
             "has_more": News.objects.count() > 6,
@@ -35,9 +37,10 @@ def news_by_category(request, category_slug=False):
     cat_tags = Tag_categories.objects.all()
 
     if category_slug != 'all':
-        news = News.objects.filter(category__slug=category_slug)[:6]
+        news = News.objects.filter(category__slug=category_slug).exclude(
+            tag_category__name_en="major")[:6]
     else:
-        news = News.objects.all()[:6]
+        news = News.objects.exclude(tag_category__name_en="major")[:6]
 
     context = {
         "title": "Новости",
@@ -53,7 +56,7 @@ def news_by_category(request, category_slug=False):
 
 def news_page(request, newspage_slug):
     news = News.objects.get(slug=newspage_slug)
-    side_news = News.objects.exclude(tag_category__name_en="major")[:3]
+    side_news = News.objects.exclude(slug=newspage_slug)[:3]
 
     context = {
         'news': news,
@@ -72,11 +75,12 @@ def load_more_news(request):
 
     # Фильтруем по категории, если она передана
     if category_slug:
-        news_items = News.objects.filter(tag_category__slug=category_slug)[offset : offset + 6]
+        news_items = News.objects.filter(tag_category__slug=category_slug).exclude(tag_category__name_en="major")[offset : offset + 6]
 
         total_count = News.objects.filter(tag_category__slug=category_slug).count()
     else:
-        news_items = News.objects.all()[offset : offset + 6]
+        news_items = News.objects.exclude(tag_category__name_en="major")[
+            offset : offset + 6]
 
         total_count = News.objects.count()
 

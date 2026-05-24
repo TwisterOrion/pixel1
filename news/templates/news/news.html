@@ -62,25 +62,23 @@
             <!-- NEWS FILTERS -->
             <div class="news-filters reveal">
                 {% for category in categories %}
-                    {% comment %} Кнопка button потом будет подсвечена по другому, когда появятся URL {% endcomment %}
-                    {% if category.slug != 'all' %}
-                    <a href="{% url "news:category" category.slug %}" class="news-filter-btn {% if not category.slug %}active{% endif %}" data-filter="all">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            {% comment %} Подготовить миниатюры для категорий {% endcomment %}
-                            {{ category.category_image|safe }}
-                        </svg>
-                        {{ category.name }}
-                    </a>
+                    {% if category.slug == 'all' or not category.slug %}
+                        <!-- КНОПКА "ВСЕ НОВОСТИ" -->
+                        <a href="{% url 'news:index' %}" 
+                        class="news-filter-btn {% if not current_category %}active{% endif %}" 
+                        data-filter="all">
                     {% else %}
-                    <a href="{% url "news:index" %}" class="news-filter-btn active" data-filter="all">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            {% comment %} Подготовить миниатюры для категорий {% endcomment %}
-                            {{ category.category_image|safe }}
-                        </svg>
-                        {{ category.name }}
-                    </a>
+                        <!-- ОБЫЧНЫЕ КАТЕГОРИИ -->
+                        <a href="{% url 'news:category' category.slug %}" 
+                        class="news-filter-btn {% if current_category == category.slug %}active{% endif %}" 
+                        data-filter="{{ category.slug }}">
                     {% endif %}
-                {% endfor %}         
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                {{ category.category_image|safe }}
+                            </svg>
+                            {{ category.name }}
+                        </a>
+                {% endfor %}     
             </div>
 
             <!-- NEWS GRID -->
@@ -90,7 +88,7 @@
 
             <!-- LOAD MORE -->
             {% if has_more %}
-                <div class="load-more-container" style="text-align: center; margin-top: 40px;">
+                <div class="load-more-container reveal" style="text-align: center; margin-top: 40px;">
                     <button id="load-more-btn" 
                             class="news-load-more-btn"
                             data-page="1" 

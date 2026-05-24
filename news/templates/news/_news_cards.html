@@ -1,6 +1,7 @@
 {% load dict_tags %}
 
 {% for card in news %}
+    {% if card.tag_category.name_en != 'major' %}
     <article class="news-card reveal" data-category="{{ card.tag_category.name_en }}">
         <div class="news-card-image">
             <img src="{{ card.image.url }}" alt="News 1">
@@ -22,4 +23,5 @@
             </a>
         </div>
     </article>
+    {% endif %}
 {% endfor %}
