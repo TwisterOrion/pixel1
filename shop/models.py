@@ -8,9 +8,10 @@ class Shop(models.Model):
     image = models.ImageField(upload_to='shop_images', blank=True, null=True, verbose_name="Изображение продукта")
 
     class Meta:
-        db_table = 'Shop'
+        db_table = 'shop'
         verbose_name = 'Продукт'
         verbose_name_plural = 'Продукты'
+        ordering = ['id']
 
     def __str__(self):
         return self.name

@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('main.urls', namespace='main')),
     path('news/', include('news.urls', namespace='news')),
     path('shop/', include('shop.urls', namespace='shop')),
+    path('gallery/', include('gallery.urls', namespace='gallery')),
 ]
 
 if settings.DEBUG:

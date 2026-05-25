@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static "deps/css/gallerystyle.css" %}">
+{% endblock %}
+
+{% block js %}
+    <script src="{% static "deps/js/gallery.js" %}" defer></script>
+{% endblock %}
+
+{% block content %}
+    <!-- GALLERY HERO -->
+    <section class="gallery-hero">
+        <div class="hero-bg">
+            <div class="hero-bg-image"></div>
+        </div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="container">
+            <div class="gallery-hero-content">
+                <h1 class="hero-title">
+                    ГАЛЕРЕЯ <span class="highlight">DRAGON </span>ARENA
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY GRID -->
+    <section class="gallery-section reveal">
+        <div class="container">
+            <div class="gallery-grid">
+
+                {% for item in gallery %}
+                <div class="gallery-item" 
+                        data-index="{{ forloop.counter0 }}" 
+                        data-id="{{ item.id }}"
+                        data-full-src="{{ item.image.url }}"
+                        data-title="{{ item.title }}"
+                        data-desc="{{ item.description }}"
+                        data-tag="{{ item.tag }}">
+                    <div class="gallery-item-inner">
+                        <img src="{{ item.image.url }}" alt="{{ image.title }}" data-full-src="{{ item.image.url }}">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <span class="gallery-tag">{{ item.tag }}</span>
+                                <h3 class="gallery-item-title">{{ item.title }}</h3>
+                                <p class="gallery-item-desc">{{ item.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+            <div class="lightbox-image-wrapper">
+                <img src="" alt="" id="lightboxImage">
+            </div>
+            <div class="lightbox-info">
+                <span class="lightbox-tag" id="lightboxTag"></span>
+                <h3 class="lightbox-title" id="lightboxTitle"></h3>
+                <p class="lightbox-desc" id="lightboxDesc"></p>
+            </div>
+            <div class="lightbox-counter">
+                <span id="lightboxCurrent">1</span> / <span id="lightboxTotal">9</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="cta reveal">
+        <div class="container">
+            <div class="cta-box">
+                <h2 class="cta-title">Хочешь увидеть всё своими глазами?</h2>
+                <p class="cta-subtitle">Приходи в Dragon Arena и оцени атмосферу клуба лично!</p>
+                <div class="cta-buttons">
+                    <a href="index.html#booking" class="btn btn-primary btn-large">Забронировать место</a>
+                    <a href="index.html#zones" class="btn btn-outline btn-large">Наши зоны</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
