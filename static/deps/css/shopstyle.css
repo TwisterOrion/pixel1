@@ -139,7 +139,7 @@
 /* ===== PRODUCT CARD BACKGROUND WITH DRAGON EMBLEM ===== */
 .product-card-bg {
     position: relative;
-    height: 380px;
+    height: 420px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -195,15 +195,62 @@
     z-index: 5;
 }
 
+/* ===== PRODUCT CARD — DRAGON SILHOUETTE BACKGROUND ===== */
+.product-emblem-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.dragon-silhouette {
+    width: 840px;
+    height: 840px;
+    opacity: 0.6; /* Очень бледно, как тень */
+    filter: brightness(0.5) saturate(0.5); /* Делаем темнее и менее насыщенным */
+    transition: all 0.5s ease;
+    object-fit: contain;
+}
+
+/* При наведении чуть проявляем */
+.product-card:hover .dragon-silhouette {
+    opacity: 0.6;
+    filter: brightness(0.5) saturate(0.6);
+}
+
+/* Если нужно изменить цвет через CSS (раскомментируй) */
+/* /* */
+.dragon-silhouette {
+    filter: brightness(0.3) saturate(0) sepia(100%) hue-rotate(240deg);
+}
+
+
 /* ===== PRODUCT IMAGE ===== */
 .product-card-image {
     position: relative;
     z-index: 3;
+    width: 100%;
+    max-width: 300px; /* Максимальная ширина изображения */
+    height: 320px; /* Фиксированная высота */
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    height: 280px;
+}
+
+.product-card-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 20px rgba(124, 58, 237, 0.4));
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.product-card:hover .product-card-image img {
+    transform: scale(1.05) translateY(-5px);
 }
 
 .product-svg {

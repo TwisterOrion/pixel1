@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static "deps/css/shopstyle.css" %}">
+{% endblock %}
+
+{% block content %}
+    <!-- SHOP HERO -->
+    <section class="shop-hero">
+        <div class="hero-bg">
+            <div class="hero-bg-image"></div>
+        </div>
+        <div class="container">
+            <div class="shop-hero-content reveal">
+                <h1 class="shop-hero-title">ВИТРИНА</h1>
+                <p class="shop-hero-desc">
+                    В нашем баре вы можете приобрести напитки, энергетики, снеки и многое другое. 
+                    Всё, что нужно для идеальной игровой сессии — прямо в клубе Dragon Arena.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section class="shop-section">
+        <div class="container">
+            
+            <!-- PRODUCT GRID -->
+            <div class="product-grid" id="productGrid">
+                {% for product in shop %}
+                    <div class="product-card reveal">
+                        <div class="product-card-bg">
+                            
+                            <!-- Фоновый силуэт дракона -->
+                            <div class="product-emblem-bg">
+                                <img src="{% static "deps/images/1779615288-Photoroom.jpg" %}" alt="" class="dragon-silhouette">
+                            </div>
+                            
+                            <div class="product-card-logo">dragon</div>
+                            
+                            <div class="product-card-image">
+                                <img src="{{ product.image.url }}" alt="">
+                            </div>
+                        </div>
+                        
+                        <div class="product-card-info">
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <p class="product-desc">{{ product.description }}</p>
+                            <div class="product-price">
+                                <span class="product-price-value">от {{ product.min_price }} ₽</span>
+                                <span class="product-price-range">до {{ product.max_price }} ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2 class="cta-title">Забронируй место + закажи доставку в зал</h2>
+                <p class="cta-subtitle">Оформи бронь и закажи напитки прямо к своему игровому месту</p>
+                <div class="cta-buttons">
+                    <a href="index.html#booking" class="btn btn-primary btn-large">Забронировать</a>
+                    <a href="index.html#zones" class="btn btn-outline btn-large">Наши зоны</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

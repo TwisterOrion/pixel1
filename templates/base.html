@@ -43,7 +43,7 @@
                 <a href="{% url "main:pricing" %}">Тарифы</a>
                 <a href="booking.html">Бронь</a>
                 <a href="galery.html">Галерея</a>
-                <a href="shop.html">Витрина</a>
+                <a href="{% url "shop:index" %}">Витрина</a>
                 {% comment %} Временная админ панель {% endcomment %}
                 <a href="{% url "admin:index" %}">Админ панель</a>
             </nav>
