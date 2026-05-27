@@ -1,0 +1,68 @@
+[
+  {
+    "model": "shop.shop",
+    "pk": 1,
+    "fields": {
+      "name": "Fanta",
+      "description": "Газированный напиток с апельсиновым вкусом",
+      "min_price": 100,
+      "max_price": 180,
+      "image": "shop_images/d51f6b3eeeb10c85f259e9410255c566-fotor-bg-remover-20260525101736_fOiDBSA.png"
+    }
+  },
+  {
+    "model": "shop.shop",
+    "pk": 2,
+    "fields": {
+      "name": "Чипсы LASE",
+      "description": "Чипсы со вкусом сметаны и лука",
+      "min_price": 50,
+      "max_price": 200,
+      "image": "shop_images/b6943958fe9f984af9e13450e38a72e9-Photoroom_Qbbymt7.png"
+    }
+  },
+  {
+    "model": "shop.shop",
+    "pk": 3,
+    "fields": {
+      "name": "Coca Cola",
+      "description": "Кола",
+      "min_price": 90,
+      "max_price": 150,
+      "image": "shop_images/211d65e7d45b0b3484468091ad92d222-fotor-bg-remover-20260525101739_D6DJBf4.png"
+    }
+  },
+  {
+    "model": "shop.shop",
+    "pk": 4,
+    "fields": {
+      "name": "Sprite",
+      "description": "Спрайт",
+      "min_price": 110,
+      "max_price": 170,
+      "image": "shop_images/03dc9dff1e83771c1cb02b39dd3c3dcd-fotor-bg-remover-20260525101649_0bPiE6G.png"
+    }
+  },
+  {
+    "model": "shop.shop",
+    "pk": 5,
+    "fields": {
+      "name": "Red Bull",
+      "description": "Энергетик ред булл",
+      "min_price": 170,
+      "max_price": 250,
+      "image": "shop_images/fa1a45e180469cc1e20367bde5cd0de2-Photoroom_PtmzJB3.png"
+    }
+  },
+  {
+    "model": "shop.shop",
+    "pk": 6,
+    "fields": {
+      "name": "Monster Energy",
+      "description": "Энергетик МОНСТЕР ЭНЕРДЖИ",
+      "min_price": 120,
+      "max_price": 190,
+      "image": "shop_images/загружено-Photoroom_VjfzSNs.png"
+    }
+  }
+]

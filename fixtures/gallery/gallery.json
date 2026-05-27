@@ -1,0 +1,62 @@
+[
+  {
+    "model": "gallery.gallery",
+    "pk": 1,
+    "fields": {
+      "image": "gallery_images/48d13d2f27e26beffbaf17f34e57d5c7_WTpxghY.jpg",
+      "title": "Игровая зона Standard",
+      "description": "Современные компьютеры с RTX-видеокартами и периферией премиум-класса для комфортной игры",
+      "tag": "Зоны"
+    }
+  },
+  {
+    "model": "gallery.gallery",
+    "pk": 2,
+    "fields": {
+      "image": "gallery_images/073ecf3d3860ce376a88bd3a9502198f_ZcBUx1r.jpg",
+      "title": "VIP-ложа",
+      "description": "Закрытое пространство с максимальным комфортом: отдельные кабины, топовое железо и полная звукоизоляция",
+      "tag": "VIP"
+    }
+  },
+  {
+    "model": "gallery.gallery",
+    "pk": 3,
+    "fields": {
+      "image": "gallery_images/782a58609a57c53effa1f8eb64c97cd0_Ko1e5GZ.jpg",
+      "title": "Турнир по CS2",
+      "description": "Эпичные сражения на главной сцене клуба с трансляц",
+      "tag": "Турниры"
+    }
+  },
+  {
+    "model": "gallery.gallery",
+    "pk": 4,
+    "fields": {
+      "image": "gallery_images/af66f7e21a5c97f9de4ecb74695ae6d3_3YRbBhv.jpg",
+      "title": "Стримерская студия",
+      "description": "Профессиональное оборудование для создания контента: хромакей, свет, микрофоны и выделенный интернет",
+      "tag": ""
+    }
+  },
+  {
+    "model": "gallery.gallery",
+    "pk": 5,
+    "fields": {
+      "image": "gallery_images/d08797ef3b8dfee6a421d120df4ba33b_jAbe4RD.jpg",
+      "title": "Кибер-бар",
+      "description": "Энергетики, снеки и прохладительные напитки — всё для поддержания энергии во время долгих игровых сессий",
+      "tag": "Атмосфера"
+    }
+  },
+  {
+    "model": "gallery.gallery",
+    "pk": 6,
+    "fields": {
+      "image": "gallery_images/e2cd2eff39578c1dd08dd70dbb18fb9b_lhkbJLk.jpg",
+      "title": "Ретро-зона",
+      "description": "Ретро",
+      "tag": "Классические аркадные автоматы и консоли прошлого"
+    }
+  }
+]
