@@ -427,3 +427,58 @@ document.addEventListener('DOMContentLoaded', function() {
             });
     });
 });
+
+// АНИМАЦИЯ КНОПКИ ПОЛЬЗОВАТЕЛЯ
+document.addEventListener("DOMContentLoaded", () => {
+  const wrapper = document.querySelector(".user-dropdown-wrapper");
+  const trigger = wrapper.querySelector(".user-trigger");
+
+  // Открытие/закрытие по клику
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = wrapper.classList.contains("open");
+    wrapper.classList.toggle("open");
+    trigger.setAttribute("aria-expanded", !isOpen);
+  });
+
+  // Закрытие при клике вне меню
+  document.addEventListener("click", (e) => {
+    if (!wrapper.contains(e.target) && wrapper.classList.contains("open")) {
+      wrapper.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Закрытие по Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && wrapper.classList.contains("open")) {
+      wrapper.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.focus();
+    }
+  });
+});
+
+// Автоудаление тостов через 10 секунд
+document.addEventListener('DOMContentLoaded', () => {
+    const toasts = document.querySelectorAll('.toast');
+    toasts.forEach((toast, index) => {
+        // Задержка для плавного появления, если несколько сообщений
+        setTimeout(() => {
+            setTimeout(() => removeToast(toast.querySelector('.toast-close')), 10000);
+        }, index * 100);
+    });
+});
+
+function removeToast(btn) {
+    const toast = btn.closest('.toast');
+    if (!toast) return;
+    
+    // Анимация исчезновения
+    toast.style.transition = 'opacity 0.3s, transform 0.3s';
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(-10px) scale(0.95)';
+    
+    // Удаляем из DOM после анимации
+    setTimeout(() => toast.remove(), 300);
+}

@@ -39,26 +39,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Отправка формы
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const login = form.querySelector('input[name="login"]').value.trim();
-    const password = passInput.value;
+// // Отправка формы
+//   form.addEventListener("submit", (e) => {
+//     e.preventDefault();
+//     const login = form.querySelector('input[name="login"]').value.trim();
+//     const password = passInput.value;
 
-    if (!login || !password) {
-      alert("⚠️ Пожалуйста, заполните все поля");
-      return;
-    }
+//     if (!login || !password) {
+//       alert("⚠️ Пожалуйста, заполните все поля");
+//       return;
+//     }
 
-    submitBtn.textContent = "Вход...";
-    submitBtn.disabled = true;
-    submitBtn.style.opacity = "0.7";
+//     submitBtn.textContent = "Вход...";
+//     submitBtn.disabled = true;
+//     submitBtn.style.opacity = "0.7";
 
-    setTimeout(() => {
-      alert("✅ Успешный вход! Перенаправление в личный кабинет...");
-      submitBtn.textContent = "Войти";
-      submitBtn.disabled = false;
-      submitBtn.style.opacity = "1";
-    }, 1200);
-  });
+//     setTimeout(() => {
+//       alert("✅ Успешный вход! Перенаправление в личный кабинет...");
+//       submitBtn.textContent = "Войти";
+//       submitBtn.disabled = false;
+//       submitBtn.style.opacity = "1";
+//     }, 1200);
+//   });
 });
+
+// Анимация появления элементов при скролле
+function reveal() {
+    var reveals = document.querySelectorAll(".reveal");
+    
+    for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 150;
+        
+        if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("visible");
+        }
+    }
+}
+
+window.addEventListener("scroll", reveal);
+// Вызови сразу при загрузке
+reveal();

@@ -33,7 +33,7 @@
     <header class="header" id="header">
         <div class="container">
             <a href="{% url "main:index" %}" class="logo">
-                <img src="https://image.qwenlm.ai/public_source/a11a7a9e-6af7-46f8-bcac-9db4c4a0f0a5/12b84dfbe-b6a2-4456-8ac3-5b7b7e689a46.png"
+                <img src="{% static "deps/images/12b84dfbe-b6a2-4456-8ac3-5b7b7e689a46-Photoroom.png" %}"
                     alt="Dragon Arena Logo">
                 <span class="logo-text">Dragon Arena</span>
             </a>
@@ -48,64 +48,48 @@
                 <a href="{% url "admin:index" %}">Админ панель</a>
             </nav>
 
-        {% comment %} {# === СЕРВЕРНАЯ ЛОГИКА АВТОРИЗАЦИИ === #}
-            {% if user.is_authenticated %}
                 <!-- Состояние: АВТОРИЗОВАН -->
-                <div class="user-dropdown">
-                    <button class="user-dropdown-toggle" id="userDropdownToggle">
-                        <span class="user-avatar-mini">
-                            {% if user.profile.avatar %}
-                                <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}">
-                            {% else %}
-                                👤
-                            {% endif %}
-                        </span>
-                        <span class="user-name">{{ user.first_name|default:user.username }}</span>
-                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                {% comment %} <div class="header-actions">
+                    <!-- Выпадающее меню пользователя -->
+                    <div class="user-dropdown-wrapper">
+                        <button class="user-trigger" aria-expanded="false">
+                        <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="user-name">DragonSlayer</span>
+                        <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
-                    </button>
-                    
-                    <div class="user-dropdown-menu" id="userDropdownMenu">
-                        <a href="{% url 'profile' %}" class="dropdown-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
-                                <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                            Личный кабинет
+                        </button>
+
+                        <div class="dropdown-menu">
+                        <a href="{% url "users:profile" %}" class="dropdown-item">
+                            <svg class="icon-item" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Профиль
                         </a>
-                        
-                        {# Пункт только для админов #}
-                        {% comment %} {% if user.is_staff or user.is_superuser %} {% endcomment %}
-                        {% comment %} <a href="{% url 'admin:index' %}" class="dropdown-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                <path d="M2 17l10 5 10-5"/>
-                                <path d="M2 12l10 5 10-5"/>
-                            </svg>
+
+                        <!-- Пункт для администраторов (скрывается/показывается через CSS или JS в реальном проекте) -->
+                        <a href="{% url "admin:index" %}" class="dropdown-item admin-item" target="_blank">
+                            <svg class="icon-item" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
                             Админ панель
                         </a>
-                        {% endif %}
-                        
+
                         <div class="dropdown-divider"></div>
-                        
-                        {# Выход через POST-форму для защиты от CSRF #}
-                        <form method="post" action="{% url 'logout' %}" class="dropdown-logout-form">
-                            {% csrf_token %}
-                            <button type="submit" class="dropdown-item dropdown-logout">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
-                                    <polyline points="16 17 21 12 16 7"/>
-                                    <line x1="21" y1="12" x2="9" y2="12"/>
-                                </svg>
-                                Выйти
-                            </button>
-                        </form>
+
+                        <a href="{% url "users:logout" %}" class="dropdown-item logout-link">
+                        <svg class="icon-item" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Выйти
+                        </a>
                     </div>
-                </div>
-            {% else %} {% endcomment %} 
+                </div> {% endcomment %}
+                
                 <!-- Состояние: ГОСТЬ -->
-                <a href="#" class="btn btn-primary auth-btn">
+                <a href="{% url "users:login" %}" class="btn btn-primary auth-btn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         style="width: 30px; height: 30px; margin-right: 8px;">
                         <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
@@ -113,7 +97,6 @@
                     </svg>
                     Login
                 </a>
-            {% comment %} {% endif %} {% endcomment %}
                 
                 <div class="hamburger" id="hamburger">
                     <span></span>
@@ -124,6 +107,8 @@
         </div>
     </header>
 
+    <!-- Контент на странице -->
+    {% include "includes/notifications.html" %}
     {% block content %} {% endblock %}
 
     <!-- FOOTER -->
