@@ -4,95 +4,157 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const wrapper = document.querySelector(".register-wrapper");
-  if (!wrapper) {
-    console.error("❌ Wrapper .register-wrapper not found!");
+  // === Получаем элементы формы ===
+  const form = document.getElementById("registerForm");
+  const passInput = document.getElementById("id_password1");
+  const passConfirm = document.getElementById("id_password2");
+  const submitBtn = form ? form.querySelector(".form-submit") : null;
+
+  // Проверка: если мы не на странице регистрации — выходим
+  if (!form || !passInput || !passConfirm || !submitBtn) {
+    console.log("⚠️ Элементы формы регистрации не найдены");
     return;
   }
 
-  // 1. КАСКАДНОЕ ПОЯВЛЕНИЕ
-  // Ищем конкретные классы, которые есть в HTML: заголовки, ряды формы, кнопку, ссылку
-  const animatedElements = wrapper.querySelectorAll(
-    ".register-title, .register-subtitle, .form-row, .form-submit, .form-note, .register-login-link",
-  );
+  console.log("📝 Register scripts loaded successfully");
 
-  if (animatedElements.length === 0) {
-    console.warn("⚠️ Animation elements not found. Check HTML classes.");
-  }
+  // === Валидация телефона (маска +7) ===
+  // const phoneInput = document.getElementById("id_number");
+  // if (phoneInput) {
+  //   phoneInput.addEventListener("input", (e) => {
+  //     let value = e.target.value.replace(/\D/g, "");
+  //     if (value.startsWith("7")) {
+  //       value = value.slice(1);
+  //     }
+  //     if (value.startsWith("8")) {
+  //       value = value.slice(1);
+  //     }
 
-  animatedElements.forEach((el, index) => {
-    // Добавляем базовый класс скрытия
-    el.classList.add("js-animate");
+  //     let formattedValue = "+7";
+  //     if (value.length > 0) {
+  //       formattedValue += " (" + value.slice(0, 3);
+  //     }
+  //     if (value.length >= 3) {
+  //       formattedValue += ") " + value.slice(3, 6);
+  //     }
+  //     if (value.length >= 6) {
+  //       formattedValue += "-" + value.slice(6, 8);
+  //     }
+  //     if (value.length >= 8) {
+  //       formattedValue += "-" + value.slice(8, 10);
+  //     }
 
-    // Запускаем таймер для плавного появления
-    // Задержка увеличивается на 100мс для каждого следующего элемента
-    setTimeout(
-      () => {
-        el.classList.add("is-visible");
-      },
-      100 * index + 150,
-    );
-  });
+  //     e.target.value = formattedValue;
+  //   });
+  // }
 
-  // 2. ЛОГИКА ФОРМЫ (Валидация и маска)
-  const form = document.getElementById("registerForm");
-  if (!form) return;
-
-  const passInput = form.querySelector('input[name="password"]');
-  const passConfirm = form.querySelector('input[name="password_confirm"]');
-  const phoneInput = form.querySelector('input[name="phone"]');
-  const submitBtn = form.querySelector(".form-submit");
-
-  // Маска телефона (+7 ...)
-  if (phoneInput) {
-    phoneInput.addEventListener("input", (e) => {
-      let value = e.target.value.replace(/\D/g, "");
-      if (value.length > 0) {
-        if (value[0] === "7" || value[0] === "8") value = value.substring(1);
-        let formatted = "+7";
-        if (value.length > 0) formatted += " (" + value.substring(0, 3);
-        if (value.length >= 3) formatted += ") " + value.substring(3, 6);
-        if (value.length >= 6) formatted += "-" + value.substring(6, 8);
-        if (value.length >= 8) formatted += "-" + value.substring(8, 10);
-        e.target.value = formatted;
-      }
-    });
-  }
-
-  // Проверка совпадения паролей
-  function validatePasswords() {
+  // === Проверка совпадения паролей при вводе ===
+  passConfirm.addEventListener("input", () => {
     if (passConfirm.value && passInput.value !== passConfirm.value) {
       passConfirm.setCustomValidity("Пароли не совпадают");
     } else {
       passConfirm.setCustomValidity("");
     }
-  }
+  });
 
-  if (passInput) passInput.addEventListener("input", validatePasswords);
-  if (passConfirm) passConfirm.addEventListener("input", validatePasswords);
+  passInput.addEventListener("input", () => {
+    if (passConfirm.value && passInput.value !== passConfirm.value) {
+      passConfirm.setCustomValidity("Пароли не совпадают");
+      passConfirm.reportValidity();
+    } else {
+      passConfirm.setCustomValidity("");
+    }
+  });
 
-  // Отправка формы
+  // === Отправка формы ===
   form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
+    // Проверка совпадения паролей
     if (passInput.value !== passConfirm.value) {
+      e.preventDefault();
       passConfirm.focus();
+      passConfirm.setCustomValidity("Пароли не совпадают");
       passConfirm.reportValidity();
       return;
     }
 
+    // Проверка длины пароля
+    if (passInput.value.length < 8) {
+      e.preventDefault();
+      passInput.focus();
+      passInput.setCustomValidity("Пароль должен содержать минимум 8 символов");
+      passInput.reportValidity();
+      return;
+    }
+
+    // Блокировка кнопки
     submitBtn.textContent = "Регистрация...";
     submitBtn.disabled = true;
 
-    setTimeout(() => {
-      alert("✅ Аккаунт успешно создан!\nДобро пожаловать в Dragon Arena.");
-      form.reset();
-      submitBtn.textContent = "Создать аккаунт";
-      submitBtn.disabled = false;
-    }, 1200);
-  });
+    // Форма отправится стандартным способом на сервер
+    // (благодаря отсутствию e.preventDefault() выше)
 
-  console.log("📝 Register scripts loaded successfully");
+    // Если хочешь AJAX-отправку вместо стандартной,
+    // раскомментируй код ниже и удали action="{% url ... %}" из HTML формы:
+
+    /*
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        
+        fetch(form.action || '/register/', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.json().then(data => ({
+                    ok: response.ok,
+                    json: data,
+                    status: response.status,
+                    headers: response.headers
+                }));
+            } else {
+                return response.json().then(data => Promise.reject({
+                    ok: response.ok,
+                    json: data,
+                    status: response.status
+                }));
+            }
+        })
+        .then(({ ok, json }) => {
+            if (ok && json.success) {
+                alert('✅ Аккаунт успешно создан!\nДобро пожаловать в Dragon Arena.');
+                window.location.href = json.redirect_url || '/';
+            } else {
+                // Показываем ошибки
+                const errors = json.errors || json.message || 'Ошибка регистрации';
+                alert('❌ Ошибка: ' + JSON.stringify(errors));
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Создать аккаунт';
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка:', error);
+            let errorMsg = 'Произошла ошибка при регистрации';
+            
+            if (error.json) {
+                if (error.json.errors) {
+                    errorMsg = Object.values(error.json.errors).flat().join('\n');
+                } else if (error.json.message) {
+                    errorMsg = error.json.message;
+                }
+            }
+            
+            alert('❌ ' + errorMsg);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Создать аккаунт';
+        });
+        */
+  });
 });
 
 // Анимация появления элементов при скролле

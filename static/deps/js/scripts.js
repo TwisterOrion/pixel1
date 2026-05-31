@@ -465,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toasts.forEach((toast, index) => {
         // Задержка для плавного появления, если несколько сообщений
         setTimeout(() => {
-            setTimeout(() => removeToast(toast.querySelector('.toast-close')), 10000);
+            setTimeout(() => removeToast(toast.querySelector('.toast-close')), 7000);
         }, index * 100);
     });
 });

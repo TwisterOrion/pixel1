@@ -20,7 +20,9 @@
                     
                     <form id="loginForm" class="login-form" action="{% url "users:login" %}" method="post">
                         {% csrf_token %}
-                        
+                        {% if request.GET.next %}
+                            <input type="hidden" name="next" value={{ request.GET.next }}>
+                        {% endif %}
                         <div class="form-group">
                             <label for="id_username" class="form-label">Логин или Email</label>
                             <input type="text" class="form-input" 

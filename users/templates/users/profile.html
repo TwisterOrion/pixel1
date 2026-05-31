@@ -18,11 +18,39 @@
                 <!-- SIDEBAR -->
                 <aside class="profile-sidebar">
                     <div class="profile-user-card">
-                        <div class="profile-avatar">
-                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="User avatar">
-                            <span class="profile-status"></span>
+                        
+                        {% comment %} Форма {% endcomment %}
+                        <div class="profile-avatar-wrapper">
+                            <div class="profile-avatar">
+                                <img src="{% if user.image %}{{ user.image.url }}{% else %}{% static "deps/images/651c6da502353948bdc929f02da2b8e0.jpg" %}{% endif %}" 
+                                    alt="User avatar">
+                                <span class="profile-status"></span>
+                            </div>
+                            
+                            <!-- Круглая кнопка загрузки -->
+                            <form class="avatar-upload-form" 
+                                method="post" 
+                                enctype="multipart/form-data" 
+                                action="{% url "users:update_avatar" %}">
+                                {% csrf_token %}
+                                
+                                <label for="id_image" class="avatar-upload-btn" title="Изменить аватар">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                                        <circle cx="12" cy="13" r="4"/>
+                                    </svg>
+                                </label>
+                                
+                                <input type="file" 
+                                    id="id_image" 
+                                    name="image" 
+                                    accept="image/png, image/jpeg, image/webp" 
+                                    hidden
+                                    onchange="this.form.submit()">
+                            </form>
                         </div>
-                        <h3 class="profile-user-name">Алексей Волков</h3>
+                        
+                        <h3 class="profile-user-name">{{ user.username }}</h3>
                         <span class="profile-user-rank">🏆 Pro Player</span>
                         <div class="profile-stats">
                             <div class="profile-stat">
@@ -71,7 +99,7 @@
                             </svg>
                             Настройки
                         </a>
-                        <a href="login.html" class="profile-nav-link logout-link">
+                        <a href="{% url "users:logout" %}" class="profile-nav-link logout-link">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
                                 <polyline points="16 17 21 12 16 7"/>
@@ -85,40 +113,108 @@
                 <!-- MAIN CONTENT -->
                 <main class="profile-content">
                     
+                    <!-- Баннер баланса -->
+                    <div class="balance-banner">
+                        <div class="balance-banner-content">
+                            <div class="balance-banner-info">
+                                <svg class="banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 12V7H5a2 2 0 010-4h14v4"/>
+                                    <path d="M3 5v14a2 2 0 002 2h16v-5"/>
+                                    <path d="M18 12a2 2 0 000 4h4v-4z"/>
+                                </svg>
+                                <div>
+                                    <div class="banner-label">Доступно на счёте</div>
+                                    <div class="banner-amount">{{ user.balance }} ₽</div>
+                                </div>
+                            </div>
+                            <div class="balance-banner-actions">
+                                <button class="btn-banner btn-primary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                    Пополнить
+                                </button>
+                                <button class="btn-banner btn-secondary">История</button>
+                            </div>
+                        </div>
+                        <!-- Декоративный элемент -->
+                        <div class="balance-banner-decoration">
+                            <div class="coin coin-1">₽</div>
+                            <div class="coin coin-2">₽</div>
+                            <div class="coin coin-3">₽</div>
+                        </div>
+                    </div>
+
                     <!-- TAB: Info -->
                     <div class="profile-tab active" id="tab-info">
                         <h2 class="profile-tab-title">Личные данные</h2>
                         <p class="profile-tab-desc">Управляйте информацией вашего аккаунта</p>
                         
-                        <form class="profile-form" id="profileForm">
+                        <form class="profile-form" id="profileForm" action="{% url "users:profile" %}" method="post">
+                            {% csrf_token %}
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">Имя</label>
-                                    <input type="text" class="form-input" value="Алексей" name="firstName">
+                                    <label for="id_first_name" class="form-label">Имя</label>
+                                    <input type="text" class="form-input" 
+                                    id="id_first_name" 
+                                    value="{{ form.first_name.value }}" 
+                                    name="first_name" required>
+                                    {% if form.first_name.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.first_name.errors }}</div>
+                                    {% endif %}                                       
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">Фамилия</label>
-                                    <input type="text" class="form-input" value="Волков" name="lastName">
+                                    <label for="id_last_name" class="form-label">Фамилия</label>
+                                    <input type="text" class="form-input" 
+                                    id="id_last_name"
+                                    value="{{ form.last_name.value }}" 
+                                    name="last_name" required>
+                                    {% if form.last_name.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.last_name.errors }}</div>
+                                    {% endif %}                                        
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">Логин</label>
-                                    <input type="text" class="form-input" value="dragongamer" name="login" readonly>
+                                    <label for="id_username" class="form-label">Логин</label>
+                                    <input type="text" class="form-input" 
+                                    id="id_username"
+                                    value="{{ form.username.value }}" 
+                                    name="username" required>
+                                    {% if form.username.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.username.errors }}</div>
+                                    {% endif %}    
                                 </div>
                                 {% comment %} <div class="form-group">
                                     <label class="form-label">Дата рождения</label>
                                     <input type="date" class="form-input" value="1998-03-15" name="birthday">
                                 </div> {% endcomment %}
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Email</label>
-                                <input type="email" class="form-input" value="alexey@example.com" name="email">
+                            
+                            <div class="form-row">    
+                                <div class="form-group">
+                                    <label for="id_email" class="form-label">Email</label>
+                                    <input type="email" class="form-input" 
+                                    id="id_email"
+                                    value="{{ form.email.value }}" 
+                                    name="email" required>
+                                    {% if form.email.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.email.errors }}</div>
+                                    {% endif %}    
+                                </div>
+                                <div class="form-group">
+                                    <label for="id_number" class="form-label">Телефон</label>
+                                    <input type="tel" class="form-input" 
+                                    id="id_number"
+                                    value="{{ form.number.value }}" 
+                                    name="number" required>
+                                    {% if form.number.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.number.errors }}</div>
+                                    {% endif %}  
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Телефон</label>
-                                <input type="tel" class="form-input" value="+7 (999) 123-45-67" name="phone">
-                            </div>
+
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary">Сохранить изменения</button>
                                 <button type="button" class="btn btn-outline">Отмена</button>
@@ -282,18 +378,37 @@
 
                         <div class="settings-section">
                             <h3 class="settings-section-title">Смена пароля</h3>
-                            <form class="profile-form">
+                            <form class="profile-form" action="{% url "users:change_password" %}" method="post" autocomplete="off">
+                                {% csrf_token %}
                                 <div class="form-group">
-                                    <label class="form-label">Текущий пароль</label>
-                                    <input type="password" class="form-input" placeholder="Введите текущий пароль">
+                                    <label for="id_password" class="form-label">Текущий пароль</label>
+                                    <input type="password" class="form-input" 
+                                    id="id_password"
+                                    name="old_password"
+                                    placeholder="Введите текущий пароль" required>
+                                    {% comment %} {% if form.password.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.password.errors }}</div>
+                                    {% endif %}   {% endcomment %}
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">Новый пароль</label>
-                                    <input type="password" class="form-input" placeholder="Минимум 8 символов">
+                                    <label for="id_password1" class="form-label">Новый пароль</label>
+                                    <input type="password" class="form-input" 
+                                    id="id_password1"
+                                    name="new_password1"
+                                    placeholder="Минимум 8 символов" required>
+                                    {% comment %} {% if form.password1.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.password1.errors }}</div>
+                                    {% endif %}   {% endcomment %}
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">Повторите новый пароль</label>
-                                    <input type="password" class="form-input" placeholder="Повторите пароль">
+                                    <label for="id_password2" class="form-label">Повторите новый пароль</label>
+                                    <input type="password" class="form-input" 
+                                    id="id_password2"
+                                    name="new_password2"
+                                    placeholder="Повторите пароль" required>
+                                    {% comment %} {% if form.password2.errors %}
+                                        <div class="alert alert-danger alert-dismissible fade show">{{ form.password2.errors }}</div>
+                                    {% endif %}   {% endcomment %}
                                 </div>
                                 <button type="submit" class="btn btn-primary">Обновить пароль</button>
                             </form>

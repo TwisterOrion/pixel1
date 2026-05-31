@@ -18,37 +18,74 @@
                     <h1 class="register-title">Регистрация</h1>
                     <p class="register-subtitle">Создайте аккаунт, чтобы бронировать места, участвовать в турнирах и получать бонусы.</p>
                     
-                    <form id="registerForm" class="register-form">
+                    <form id="registerForm" class="register-form" action="{% url "users:registration" %}" method="post">
+                        {% csrf_token %}
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="form-label">Имя</label>
-                                <input type="text" class="form-input" name="name" placeholder="Ваше имя" required>
+                                <label for="id_first_name" class="form-label">Имя</label>
+                                <input type="text" class="form-input" id="id_first_name" 
+                                value="{% if form.first_name.value %}{{ form.first_name.value }}{% endif %}"
+                                name="first_name"
+                                placeholder="Ваше имя" required>
+                                {% if form.first_name.errors %}
+                                    <div class="alert alert-danger alert-dismissible fade show">{{ form.first_name.errors }}</div>
+                                {% endif %}
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Логин</label>
-                                <input type="text" class="form-input" name="login" placeholder="Придумайте логин" required>
+                                <label for="id_username" class="form-label">Логин</label>
+                                <input type="text" class="form-input" id="id_username"
+                                value="{% if form.username.value %}{{ form.username.value }}{% endif %}"
+                                name="username" 
+                                placeholder="Придумайте логин" required>
+                                {% if form.username.errors %}
+                                    <div class="alert alert-danger alert-dismissible fade show">{{ form.username.errors }}</div>
+                                {% endif %}                                
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="form-label">Email</label>
-                                <input type="email" class="form-input" name="email" placeholder="example@mail.ru" required>
+                                <label for="id_email" class="form-label">Email</label>
+                                <input type="email" class="form-input" id="id_email"
+                                value="{% if form.email.value %}{{ form.email.value }}{% endif %}"
+                                name="email" 
+                                placeholder="example@mail.ru" required>
+                                {% if form.email.errors %}
+                                    <div class="alert alert-danger alert-dismissible fade show">{{ form.email.errors }}</div>
+                                {% endif %}                                
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Телефон</label>
-                                <input type="tel" class="form-input" name="phone" placeholder="+7 (___) ___-__-__" required>
+                                <label for="id_number" class="form-label">Телефон</label>
+                                <input type="tel" class="form-input" id="id_number"
+                                value="{% if form.number.value %}{{ form.number.value }}{% endif %}"
+                                name="number" 
+                                placeholder="+7 (___) ___-__-__" required>
+                                {% if form.number.errors %}
+                                    <div class="alert alert-danger alert-dismissible fade show">{{ form.number.errors }}</div>
+                                {% endif %}                                
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="form-label">Пароль</label>
-                                <input type="password" class="form-input" name="password" placeholder="Минимум 8 символов" required minlength="8">
+                                <label for="id_password1" class="form-label">Пароль</label>
+                                <input type="password" class="form-input" id="id_password1"
+                                value="{% if form.password1.value %}{{ form.password1.value }}{% endif %}"
+                                name="password1" 
+                                placeholder="Минимум 8 символов" required minlength="8">
+                                {% if form.password1.errors %}
+                                    <div class="alert alert-danger alert-dismissible fade show">{{ form.password1.errors }}</div>
+                                {% endif %}                                
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Повторите пароль</label>
-                                <input type="password" class="form-input" name="password_confirm" placeholder="Повторите пароль" required>
+                                <label for="id_password2" class="form-label">Повторите пароль</label>
+                                <input type="password" class="form-input" id="id_password2"
+                                value="{% if form.password2.value %}{{ form.password2.value }}{% endif %}"
+                                name="password2" 
+                                placeholder="Повторите пароль" required>
+                                {% if form.password2.errors %}
+                                    <div class="alert alert-danger alert-dismissible fade show">{{ form.password2.errors }}</div>
+                                {% endif %}                                
                             </div>
                         </div>
 

@@ -595,6 +595,95 @@
     object-fit: cover;
 }
 
+/* ===== AVATAR UPLOAD ===== */
+.profile-avatar-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.profile-avatar {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(124, 58, 237, 0.3);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+    transition: all 0.3s ease;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-avatar-wrapper:hover .profile-avatar {
+    border-color: var(--primary-light);
+    box-shadow: 0 12px 32px rgba(124, 58, 237, 0.4);
+    transform: scale(1.02);
+}
+
+/* Круглая кнопка загрузки */
+.avatar-upload-form {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.profile-avatar-wrapper:hover .avatar-upload-form {
+    opacity: 1;
+    visibility: visible;
+}
+
+.avatar-upload-btn {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
+
+.avatar-upload-btn svg {
+    width: 16px;
+    height: 16px;
+    color: white;
+}
+
+.avatar-upload-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.6);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Адаптив: на мобильных кнопка всегда видна */
+@media (max-width: 480px) {
+    .avatar-upload-form {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .profile-avatar-wrapper:hover .profile-avatar {
+        transform: none;
+    }
+}
+
 .profile-status {
     position: absolute;
     bottom: 4px;
@@ -815,6 +904,167 @@
     display: flex;
     gap: 12px;
     margin-top: 8px;
+}
+
+/* ===== BALANCE BANNER ===== */
+.balance-banner {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(37, 99, 235, 0.15) 100%);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 20px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-banner-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.balance-banner-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.banner-icon {
+    width: 42px;
+    height: 42px;
+    color: #A78BFA;
+    stroke-width: 1.5;
+}
+
+.banner-label {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    margin-bottom: 4px;
+}
+
+.banner-amount {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1;
+}
+
+.balance-banner-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-banner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-banner.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+.btn-banner.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-gray);
+}
+
+.btn-banner:hover {
+    transform: translateY(-2px);
+}
+
+.btn-banner.btn-primary:hover {
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+}
+
+.btn-banner svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Анимированные монетки */
+.balance-banner-decoration {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.coin {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    animation: float 6s ease-in-out infinite;
+}
+
+.coin-1 { top: -15px; right: 0; animation-delay: 0s; }
+.coin-2 { top: 10px; right: 35px; animation-delay: 2s; }
+.coin-3 { top: 35px; right: 15px; animation-delay: 4s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(180deg); }
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+    .balance-banner-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .balance-banner-actions {
+        width: 100%;
+    }
+    
+    .balance-banner-decoration {
+        display: none;
+    }
+    
+    .banner-amount {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .balance-banner {
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+    
+    .btn-banner {
+        flex: 1;
+        justify-content: center;
+    }
 }
 
 /* ===== BOOKINGS ===== */

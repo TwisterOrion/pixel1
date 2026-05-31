@@ -99,14 +99,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== PROFILE FORM =====
-  const profileForm = document.getElementById("profileForm");
-  if (profileForm) {
-    profileForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      alert("✅ Данные профиля успешно сохранены!");
-    });
-  }
+  // // ===== PROFILE FORM =====
+  // const profileForm = document.getElementById("profileForm");
+  // if (profileForm) {
+  //   profileForm.addEventListener("submit", (e) => {
+  //     e.preventDefault();
+  //     alert("✅ Данные профиля успешно сохранены!");
+  //   });
+  // }
 
-  console.log("👤 Profile page scripts loaded");
+  // console.log("👤 Profile page scripts loaded");
 });
