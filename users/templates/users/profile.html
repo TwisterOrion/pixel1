@@ -54,7 +54,7 @@
                         <span class="profile-user-rank">🏆 Pro Player</span>
                         <div class="profile-stats">
                             <div class="profile-stat">
-                                <span class="profile-stat-value">12</span>
+                                <span class="profile-stat-value">{{ user.stat }}</span>
                                 <span class="profile-stat-label">ч. всего</span>
                             </div>
                             <div class="profile-stat">
@@ -89,8 +89,8 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                             </svg>
-                            Купоны и бонусы
-                            <span class="profile-nav-badge">2</span>
+                            Промокоды
+                            <span class="profile-nav-badge">{{ user.available_promocodes.count }}</span>
                         </a>
                         <a href="#" class="profile-nav-link" data-tab="settings">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -228,51 +228,37 @@
                         <p class="profile-tab-desc">История и текущие бронирования мест в клубе</p>
 
                         <div class="bookings-list">
-                            <div class="booking-card booking-active">
-                                <div class="booking-card-left">
-                                    <span class="booking-status booking-status-active">Активно</span>
-                                    <h4 class="booking-title">VIP Zone — Место #5</h4>
-                                    <p class="booking-meta">📅 20 июня 2024 · ⏰ 18:00 — 22:00</p>
+                            {% for card in booking %}
+                                <div class="booking-card booking-status-{{ card.status }}">
+                                    <div class="booking-card-left">
+                                        {% if card.status == 'pending' %}
+                                            <span class="booking-status booking-status-pending">Ожидает</span>
+                                        {% elif card.status == 'confirmed' %}
+                                            <span class="booking-status booking-status-confirmed">Подтверждено</span>
+                                        {% elif card.status == 'completed' %}
+                                            <span class="booking-status booking-status-completed">Завершено</span>
+                                        {% elif card.status == 'cancelled' %}
+                                            <span class="booking-status booking-status-cancelled">Отменено</span>
+                                        {% endif %}
+                                        
+                                        <h4 class="booking-title">{{ card.pc }}</h4>
+                                        <p class="booking-meta">📅 {{ card.created_at.date }} · {{ card.created_at.time }}</p>
+                                    </div>
+                                    <div class="booking-card-right">
+                                        <span class="booking-price">{{ card.total_price }} ₽</span>
+                                    </div>
                                 </div>
-                                <div class="booking-card-right">
-                                    <span class="booking-price">1 800 ₽</span>
-                                    <a href="#" class="btn btn-outline btn-sm">Изменить</a>
-                                </div>
-                            </div>
-
-                            <div class="booking-card">
-                                <div class="booking-card-left">
-                                    <span class="booking-status booking-status-done">Завершено</span>
-                                    <h4 class="booking-title">Pro Zone — Место #12</h4>
-                                    <p class="booking-meta">📅 15 июня 2024 · ⏰ 14:00 — 18:00</p>
-                                </div>
-                                <div class="booking-card-right">
-                                    <span class="booking-price">1 000 ₽</span>
-                                    <span class="booking-review-btn">⭐ Оставить отзыв</span>
-                                </div>
-                            </div>
-
-                            <div class="booking-card">
-                                <div class="booking-card-left">
-                                    <span class="booking-status booking-status-done">Завершено</span>
-                                    <h4 class="booking-title">Standard Zone — Место #7</h4>
-                                    <p class="booking-meta">📅 10 июня 2024 · ⏰ 20:00 — 23:00</p>
-                                </div>
-                                <div class="booking-card-right">
-                                    <span class="booking-price">450 ₽</span>
-                                    <span class="booking-review-btn">⭐ Оставить отзыв</span>
-                                </div>
-                            </div>
+                            {% endfor %}
                         </div>
                     </div>
 
                     <!-- TAB: Coupons & Bonuses -->
                     <div class="profile-tab" id="tab-bonuses">
-                        <h2 class="profile-tab-title">Купоны и бонусы</h2>
-                        <p class="profile-tab-desc">Ваши активные купоны, скидки и бонусные баллы</p>
+                        <h2 class="profile-tab-title">Промокоды и купоны</h2>
+                        {% comment %} <p class="profile-tab-desc">Ваши активные промокоды и купоны</p> {% endcomment %}
 
                         <!-- Bonus Balance -->
-                        <div class="bonus-balance-card">
+                        {% comment %} <div class="bonus-balance-card">
                             <div class="bonus-balance-left">
                                 <span class="bonus-balance-label">Баланс бонусов</span>
                                 <span class="bonus-balance-value">850 <small>баллов</small></span>
@@ -281,93 +267,56 @@
                             <div class="bonus-balance-right">
                                 <button class="btn btn-primary">Активировать бонусы</button>
                             </div>
-                        </div>
+                        </div> {% endcomment %}
 
                         <!-- Active Coupons -->
-                        <h3 class="bonuses-section-title">Активные купоны</h3>
+                        {% comment %} <h3 class="bonuses-section-title">Активные купоны</h3> {% endcomment %}
                         <div class="coupons-grid">
                             
-                            <div class="coupon-card coupon-gold">
-                                <div class="coupon-left">
-                                    <div class="coupon-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                                        </svg>
+                            {% for card in user.available_promocodes %}
+                                <div class="coupon-card coupon-{% if card.discount_type == 'PERCENT' %}gold{% else %}purple{% endif %}">
+                                    <div class="coupon-left">
+                                        <div class="coupon-icon">
+                                            {% if card.discount_type == 'PERCENT' %}
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                                </svg>
+                                            {% else %}
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                                </svg>
+                                            {% endif %}
+                                        </div>
+                                        <div class="coupon-info">
+                                            <h4 class="coupon-name">{{ card.title }}</h4>
+                                            <p class="coupon-desc">{{ card.description }}</p>
+                                            <span class="coupon-validity">Действует до {{ card.valid_until }}</span>
+                                        </div>
                                     </div>
-                                    <div class="coupon-info">
-                                        <h4 class="coupon-name">Скидка 20% на VIP</h4>
-                                        <p class="coupon-desc">На любую бронь VIP-зоны в будний день</p>
-                                        <span class="coupon-validity">Действует до 30 июня 2024</span>
-                                    </div>
-                                </div>
-                                <div class="coupon-right">
-                                    <span class="coupon-code">VIP20</span>
-                                    <button class="coupon-copy-btn" data-code="VIP20">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="coupon-card coupon-purple">
-                                <div class="coupon-left">
-                                    <div class="coupon-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-                                            <line x1="1" y1="10" x2="23" y2="10"/>
-                                        </svg>
-                                    </div>
-                                    <div class="coupon-info">
-                                        <h4 class="coupon-name">Бесплатный напиток</h4>
-                                        <p class="coupon-desc">1 любой напиток из бара при брони от 3 часов</p>
-                                        <span class="coupon-validity">Действует до 15 июля 2024</span>
+                                    <div class="coupon-right">
+                                        <span class="coupon-code">{{ card.code }}</span>
+                                        <button class="coupon-copy-btn" data-code="{{ card.code }}">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </div>
-                                <div class="coupon-right">
-                                    <span class="coupon-code">DRINK1</span>
-                                    <button class="coupon-copy-btn" data-code="DRINK1">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="coupon-card coupon-expired">
-                                <div class="coupon-left">
-                                    <div class="coupon-icon coupon-expired-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <circle cx="12" cy="12" r="10"/>
-                                            <line x1="15" y1="9" x2="9" y2="15"/>
-                                            <line x1="9" y1="9" x2="15" y2="15"/>
-                                        </svg>
-                                    </div>
-                                    <div class="coupon-info">
-                                        <h4 class="coupon-name">Скидка 500 ₽</h4>
-                                        <p class="coupon-desc">На первое бронирование в клубе</p>
-                                        <span class="coupon-validity">Истёк 1 июня 2024</span>
-                                    </div>
-                                </div>
-                                <div class="coupon-right">
-                                    <span class="coupon-code coupon-code-expired">FIRST500</span>
-                                    <span class="coupon-expired-badge">Истёк</span>
-                                </div>
-                            </div>
-
+                            {% endfor %}
                         </div>
 
                         <!-- Coupon Input -->
-                        <div class="coupon-input-section">
+                        {% comment %} Потом добавится опция применения промокодов {% endcomment %}
+                        {% comment %} <div class="coupon-input-section">
                             <h3 class="bonuses-section-title">Есть промокод?</h3>
                             <div class="coupon-input-wrapper">
                                 <input type="text" class="form-input coupon-input" placeholder="Введите промокод">
                                 <button class="btn btn-primary" id="applyCouponBtn">Применить</button>
                             </div>
                             <p class="coupon-input-note">Промокоды можно получить на турнирах, акциях и реферальной программе</p>
-                        </div>
+                        </div> {% endcomment %}
 
                     </div>
 

@@ -1,6 +1,7 @@
 from django.db import models
 from django.core.validators import MinValueValidator
 from django.contrib.auth.models import AbstractUser
+from django.utils import timezone
 
 class User(AbstractUser):
     image = models.ImageField(upload_to='users_images', blank=True, null=True, verbose_name='Аватар')
@@ -15,3 +16,24 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.username
+    
+    @property
+    def used_promocodes(self):
+        """Возвращает QuerySet промокодов, которые уже применял этот пользователь"""
+        # Берём все уникальные промокоды из его бронирований
+        used_ids = self.bookings.exclude(promo_code=None).values_list('promo_code_id', flat=True).distinct()
+        
+        # Импортируем здесь, чтобы избежать циклического импорта
+        from booking.models import PromoCode
+        return PromoCode.objects.filter(id__in=used_ids)
+
+    @property
+    def available_promocodes(self):
+        """Возвращает QuerySet активных промокодов, которые ещё не использованы"""
+        used_ids = self.bookings.exclude(promo_code=None).values_list('promo_code_id', flat=True).distinct()
+        
+        from booking.models import PromoCode
+        return PromoCode.objects.filter(
+            is_active=True,
+            valid_until__gte=timezone.now()
+        ).exclude(id__in=used_ids)

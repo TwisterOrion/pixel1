@@ -26,6 +26,7 @@ urlpatterns = [
     path('shop/', include('shop.urls', namespace='shop')),
     path('gallery/', include('gallery.urls', namespace='gallery')),
     path('user/', include('users.urls', namespace='user')),
+    path('booking/', include('booking.urls', namespace='booking')),
 ]
 
 if settings.DEBUG:

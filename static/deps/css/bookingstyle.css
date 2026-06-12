@@ -18,7 +18,7 @@
 
 .booking-wrapper {
     width: 100%;
-    max-width: 700px;
+    width: 900px;
     position: relative;
 }
 
@@ -186,6 +186,7 @@
     background-repeat: no-repeat;
     background-position: right 16px center;
     cursor: pointer;
+    min-height: 54px
 }
 
 .form-select option {
@@ -241,4 +242,930 @@ textarea.form-input {
 .booking-anim.is-visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+
+
+/* ===== BOOKING PAGE STYLES ===== */
+.booking-page {
+    padding: 15px 0 80px;
+    min-height: 100vh;
+}
+
+.booking-header {
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+}
+
+.highlight {
+    color: #A78BFA; /* Фиолетовый акцент */
+}
+
+/* === FORM CARD (Как на скрине) === */
+.booking-card {
+    background: rgba(16, 18, 38, 0.7); /* Полупрозрачный темный */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(84, 80, 136, 0.3);
+    border-radius: 24px;
+    padding: 48px;
+    width: 900px;
+    margin: 0 auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #8c88b0; /* Светло-серый лейбл */
+}
+
+/* Стилизация инпутов и селектов */
+.form-input, .form-select {
+    background: #101226;
+    border: 1px solid #353158;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A78BFA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+.form-input:focus, .form-select:focus {
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+}
+
+/* Кастомный календарь/время */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+}
+
+/* === БЛОК ВЫБОРА МЕСТА === */
+.seat-selection-block {
+    margin-top: 10px;
+}
+
+.seat-display-wrapper {
+    display: flex;
+    gap: 12px;
+}
+
+.seat-display {
+    flex: 1;
+    background: #101226;
+    border: 1px solid #353158;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    color: #A78BFA;
+    font-weight: 600;
+    font-size: 1.1rem;
+    height: 50px;
+}
+
+.btn-map {
+    background: transparent;
+    border: 1px solid #7C3AED;
+    color: #A78BFA;
+    border-radius: 12px;
+    padding: 0 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-map:hover {
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.btn-map svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Улучшенная адаптивность */
+@media (max-width: 768px) {
+    .booking-card {
+        padding: 32px 24px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr; /* Одна колонка на мобильных */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .booking-wrapper {
+        max-width: 800px;
+    }
+}
+
+/* === FOOTER === */
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.total-price {
+    font-size: 1.1rem;
+    color: #8c88b0;
+}
+
+.total-price span {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.btn-confirm {
+    background: linear-gradient(90deg, #7C3AED 0%, #4F46E5 100%);
+    border: none;
+    color: white;
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
+}
+
+/* === MODAL STYLES === */
+/* Карта мест */
+.map-selection-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.map-selected-display {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+}
+
+/* Модальное окно */
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9) !important;
+    display: none; /* По умолчанию скрыто */
+    align-items: center;
+    justify-content: center;
+    z-index: 999999 !important;
+    padding: 20px;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Когда модальное окно активно */
+.modal-overlay.active {
+    display: flex !important;
+}
+
+.modal {
+    background: #1a1a2e;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 2px solid rgba(156, 39, 176, 0.3);
+    box-shadow: 0 0 50px rgba(156, 39, 176, 0.3);
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-large {
+    max-width: 900px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 10px 0;
+}
+
+.modal-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 20px 0;
+    font-size: 14px;
+}
+
+/* Контейнер карты */
+.map-container {
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    margin: 20px 0;
+    min-height: 400px;
+}
+
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 16px;
+}
+
+.map-pc {
+    padding: 24px 16px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-pc.free {
+    background: rgba(76, 175, 80, 0.15);
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+
+.map-pc.free:hover {
+    background: rgba(76, 175, 80, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+.map-pc.busy {
+    background: rgba(244, 67, 54, 0.15);
+    border-color: #F44336;
+    color: #F44336;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.map-pc.selected {
+    background: rgba(156, 39, 176, 0.25);
+    border-color: #9C27B0;
+    color: #9C27B0;
+    box-shadow: 0 0 30px rgba(156, 39, 176, 0.5);
+    transform: scale(1.05);
+}
+
+.map-pc.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    background: #9C27B0;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Легенда карты */
+.map-legend {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin: 25px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.legend-color {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid;
+}
+
+.legend-color.legend-free {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4CAF50;
+}
+
+.legend-color.legend-busy {
+    background: rgba(244, 67, 54, 0.3);
+    border-color: #F44336;
+}
+
+/* Кнопки модального окна */
+/* Кнопки модального окна */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Кнопка "Подтвердить выбор" - АКТИВНАЯ (не disabled) */
+#confirmMapBtn:not(:disabled) {
+    background: linear-gradient(135deg, #9C27B0, #673AB7) !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 16px 32px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 20px rgba(156, 39, 176, 0.5) !important;
+    transition: all 0.3s ease !important;
+    opacity: 1 !important;
+}
+
+#confirmMapBtn:not(:disabled):hover {
+    background: linear-gradient(135deg, #AB47BC, #7E57C2) !important;
+    box-shadow: 0 6px 30px rgba(156, 39, 176, 0.7) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Кнопка "Отмена" */
+#cancelMapBtn {
+    background: transparent !important;
+    border: 1px solid rgba(156, 39, 176, 0.5) !important;
+    color: #9C27B0 !important;
+    padding: 16px 32px !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+#cancelMapBtn:hover {
+    background: rgba(156, 39, 176, 0.1) !important;
+    border-color: #9C27B0 !important;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .map-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 10px;
+    }
+    
+    .map-pc {
+        padding: 16px 8px;
+        font-size: 14px;
+    }
+    
+    .map-selection-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .modal {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.map-pc.selected {
+    animation: pulse 2s infinite;
+}
+
+/* === MAP INSIDE MODAL === */
+.hall-screen {
+    text-align: center;
+    color: #7C3AED;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+    padding-bottom: 10px;
+}
+
+.hall-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.hall-row {
+    display: flex;
+    gap: 12px;
+}
+
+.seat {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.seat.free {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #8c88b0;
+}
+
+.seat.free:hover {
+    background: rgba(124, 58, 237, 0.2);
+    border-color: #7C3AED;
+    color: #fff;
+}
+
+.seat.busy {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.15);
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.seat.active {
+    background: #7C3AED;
+    border-color: #7C3AED;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.6);
+    transform: scale(1.1);
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.85rem;
+    color: #8c88b0;
+}
+
+.dot {
+    width: 12px; height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.dot.free { background: rgba(255, 255, 255, 0.1); }
+.dot.busy { background: rgba(255, 255, 255, 0.05); }
+.dot.active { background: #7C3AED; }
+
+/* Анимация появления полей */
+.slide-in {
+    animation: slideDown 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-footer { flex-direction: column; gap: 20px; text-align: center; }
+    .seat-display-wrapper { flex-direction: column; }
+    .btn-map { justify-content: center; padding: 12px; }
+}
+
+/* ===== PROMO CODE SECTION ===== */
+.promo-section {
+    margin-bottom: 24px;
+}
+
+.promo-input-column {
+    display: flex;
+    flex-direction: column; /* ✅ Вертикальное расположение */
+    gap: 16px; /* ✅ Отступ между полем и кнопкой */
+}
+
+.promo-input-column .form-input,
+.promo-input-column input[type="text"] {
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    height: 54px;
+    box-sizing: border-box;
+}
+
+.btn-promo {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(124, 58, 237, 0.1));
+    border: 2px solid rgba(124, 58, 237, 0.4);
+    color: #A78BFA;
+    padding: 18px 32px; /* ✅ Больше padding */
+    border-radius: 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1rem; /* ✅ Больше шрифт */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    height: 58px; /* ✅ Больше высота */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%; /* ✅ На всю ширину */
+    max-width: 300px; /* ✅ Ограничение ширины */
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2);
+}
+
+.btn-promo:hover {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(124, 58, 237, 0.2));
+    border-color: #7C3AED;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn-promo:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.promo-message {
+    font-size: 0.85rem;
+    margin-top: 12px;
+    min-height: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding-left: 4px;
+}
+
+.promo-message.success { color: #22C55E; }
+.promo-message.error { color: #EF4444; }
+.promo-message.info { color: #A78BFA; }
+
+@media (max-width: 600px) {
+    .promo-input-row { flex-direction: column; }
+    .btn-promo { padding: 12px; width: 100%; }
+}
+
+
+/* ===== BOOKING SUCCESS PAGE ===== */
+.booking-success-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 60px;
+    background: 
+        radial-gradient(ellipse 50% 40% at 50% 0%, rgba(76, 175, 80, 0.08) 0%, transparent 60%),
+        var(--bg-dark, #0a0a1a);
+}
+
+.success-card {
+    max-width: 500px;
+    width: 100%;
+    background: rgba(16, 18, 38, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 
+                0 0 0 1px rgba(124, 58, 237, 0.1);
+    animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 32px;
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.1));
+    border: 3px solid rgba(76, 175, 80, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.success-icon svg {
+    width: 50px;
+    height: 50px;
+    color: #4CAF50;
+    stroke-width: 2.5;
+}
+
+.success-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    margin: 0 0 12px 0;
+    animation: fadeIn 0.5s ease 0.4s both;
+}
+
+.success-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 40px 0;
+    animation: fadeIn 0.5s ease 0.5s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.booking-details {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 32px;
+    text-align: left;
+    animation: fadeIn 0.5s ease 0.6s both;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.detail-row.total {
+    margin-top: 16px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(124, 58, 237, 0.3);
+    font-size: 1.2rem;
+}
+
+.detail-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+}
+
+.detail-value {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.detail-value.discount {
+    color: #4CAF50;
+    font-weight: 700;
+}
+
+.success-actions {
+    display: flex;
+    gap: 16px;
+    animation: fadeIn 0.5s ease 0.7s both;
+}
+
+.success-actions .btn {
+    flex: 1;
+    padding: 16px 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-actions .btn-primary {
+    background: linear-gradient(135deg, #7C3AED, #4F46E5);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+}
+
+.success-actions .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
+}
+
+.success-actions .btn-outline {
+    background: transparent;
+    border: 2px solid rgba(124, 58, 237, 0.4);
+    color: #A78BFA;
+}
+
+.success-actions .btn-outline:hover {
+    background: rgba(124, 58, 237, 0.1);
+    border-color: #7C3AED;
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .success-card {
+        padding: 36px 24px;
+    }
+    
+    .success-title {
+        font-size: 1.5rem;
+    }
+    
+    .booking-details {
+        padding: 20px;
+    }
+    
+    .success-actions {
+        flex-direction: column;
+    }
+    
+    .success-actions .btn {
+        width: 100%;
+    }
 }

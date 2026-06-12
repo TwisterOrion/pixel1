@@ -147,65 +147,65 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ===== 4. ФОРМА БРОНИРОВАНИЯ =====
-  const bookingForm = document.getElementById("bookingForm");
-  const successModal = document.getElementById("successModal");
-  const modalClose = document.getElementById("modalClose");
+  // const bookingForm = document.getElementById("bookingForm");
+  // const successModal = document.getElementById("successModal");
+  // const modalClose = document.getElementById("modalClose");
 
-  if (bookingForm) {
-    // Установка минимальной даты = сегодня
-    const dateInput = bookingForm.querySelector('input[type="date"]');
-    if (dateInput) {
-      const today = new Date().toISOString().split("T")[0];
-      dateInput.min = today;
-      dateInput.value = today;
-    }
+  // if (bookingForm) {
+  //   // Установка минимальной даты = сегодня
+  //   const dateInput = bookingForm.querySelector('input[type="date"]');
+  //   if (dateInput) {
+  //  dateInput.value = today;
+  //   }     const today = new Date().toISOString().split("T")[0];
+  //     dateInput.min = today;
+  //   
 
-    // Установка времени по умолчанию
-    const timeInput = bookingForm.querySelector('input[type="time"]');
-    if (timeInput) {
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, "0");
-      const minutes = String(now.getMinutes()).padStart(2, "0");
-      timeInput.value = `${hours}:${minutes}`;
-    }
+  //   // Установка времени по умолчанию
+  //   const timeInput = bookingForm.querySelector('input[type="time"]');
+  //   if (timeInput) {
+  //     const now = new Date();
+  //     const hours = String(now.getHours()).padStart(2, "0");
+  //     const minutes = String(now.getMinutes()).padStart(2, "0");
+  //     timeInput.value = `${hours}:${minutes}`;
+  //   }
 
-    // Обработка отправки формы
-    bookingForm.addEventListener("submit", (e) => {
-      e.preventDefault();
+  //   // Обработка отправки формы
+  //   bookingForm.addEventListener("submit", (e) => {
+  //     e.preventDefault();
 
-      // Здесь можно добавить AJAX-отправку на сервер
-      // fetch('/api/booking', { method: 'POST', body: new FormData(bookingForm) })
+  //     // Здесь можно добавить AJAX-отправку на сервер
+  //     // fetch('/api/booking', { method: 'POST', body: new FormData(bookingForm) })
 
-      // Пока просто показываем модальное окно
-      if (successModal) {
-        successModal.classList.add("active");
-      }
-      bookingForm.reset();
-    });
-  }
+  //     // Пока просто показываем модальное окно
+  //     if (successModal) {
+  //       successModal.classList.add("active");
+  //     }
+  //     bookingForm.reset();
+  //   });
+  // }
 
-  // Закрытие модального окна
-  if (modalClose && successModal) {
-    modalClose.addEventListener("click", () => {
-      successModal.classList.remove("active");
-    });
-  }
+  // // Закрытие модального окна
+  // if (modalClose && successModal) {
+  //   modalClose.addEventListener("click", () => {
+  //     successModal.classList.remove("active");
+  //   });
+  // }
 
-  if (successModal) {
-    // Закрытие по клику вне окна
-    successModal.addEventListener("click", (e) => {
-      if (e.target === successModal) {
-        successModal.classList.remove("active");
-      }
-    });
+  // if (successModal) {
+  //   // Закрытие по клику вне окна
+  //   successModal.addEventListener("click", (e) => {
+  //     if (e.target === successModal) {
+  //       successModal.classList.remove("active");
+  //     }
+  //   });
 
-    // Закрытие по Escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && successModal.classList.contains("active")) {
-        successModal.classList.remove("active");
-      }
-    });
-  }
+  //   // Закрытие по Escape
+  //   document.addEventListener("keydown", (e) => {
+  //     if (e.key === "Escape" && successModal.classList.contains("active")) {
+  //       successModal.classList.remove("active");
+  //     }
+  //   });
+  // }
 
   // ===== 5. ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ =====
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {

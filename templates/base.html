@@ -41,7 +41,7 @@
                 <a href="{% url "main:about" %}">О нас</a>
                 <a href="{% url "news:index" %}">Новости</a>
                 <a href="{% url "main:pricing" %}">Тарифы</a>
-                <a href="booking.html">Бронь</a>
+                <a href="{% url "booking:index" %}">Бронь</a>
                 <a href="{% url "gallery:index" %}">Галерея</a>
                 <a href="{% url "shop:index" %}">Витрина</a>
                 {% comment %} Временная админ панель {% endcomment %}

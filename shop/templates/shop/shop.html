@@ -65,8 +65,8 @@
                 <h2 class="cta-title">Забронируй место + закажи доставку в зал</h2>
                 <p class="cta-subtitle">Оформи бронь и закажи напитки прямо к своему игровому месту</p>
                 <div class="cta-buttons">
-                    <a href="index.html#booking" class="btn btn-primary btn-large">Забронировать</a>
-                    <a href="index.html#zones" class="btn btn-outline btn-large">Наши зоны</a>
+                    <a href="{% url "booking:index" %}" class="btn btn-primary btn-large">Забронировать</a>
+                    <a href="{% url "main:pricing" %}" class="btn btn-outline btn-large">Наши зоны</a>
                 </div>
             </div>
         </div>

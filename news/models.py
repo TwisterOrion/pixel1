@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 
 class Categories(models.Model):
     name = models.CharField(max_length=150, unique=True, verbose_name='Название')
@@ -43,6 +44,8 @@ class News(models.Model):
         verbose_name_plural = "Новости"
         ordering = ['-time_create']
 
+    def get_absolute_url(self):
+        return reverse("news:news-page", kwargs={"newspage_slug": self.slug})
 
     def __str__(self):
         return self.title

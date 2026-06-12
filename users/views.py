@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-
+from booking.models import Booking, PromoCode
 from users.forms import PasswordForm, ProfileForm, UserLoginForm, UserRegistrationForm
 
 
@@ -21,13 +21,13 @@ def login(request):
                 messages.success(request, f"{username}, Вы вошли в аккаунт")
                 remember = form.cleaned_data.get("remember", False)
                 
-                if request.POST.get('next', None):
-                    return HttpResponseRedirect(request.POST.get('next'))
-                
                 if remember:
                     request.session.set_expiry(1209600)
                 else:
                     request.session.set_expiry(0)
+                
+                if request.POST.get('next', None):
+                    return HttpResponseRedirect(request.POST.get('next'))
 
                 return HttpResponseRedirect(reverse('main:index'))
     else:
@@ -48,7 +48,11 @@ def registration(request):
             form.save()
             user = form.instance
             auth.login(request, user)
-            messages.success(request, f"{user.username}, Вы успшешно зарегистрировались")
+            messages.success(request, f"{user.username}, Вы успешно зарегистрировались")
+            
+            if request.POST.get('next', None):
+                return HttpResponseRedirect(request.POST.get('next'))
+
             return HttpResponseRedirect(reverse("main:index"))
     else:
         form = UserRegistrationForm()
@@ -74,6 +78,7 @@ def profile(request):
     context = {
         "title": "Профиль",
         "form": form,
+        "booking": Booking.objects.filter(user=request.user),
     }
 
     return render(request, "users/profile.html", context)

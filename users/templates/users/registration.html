@@ -20,6 +20,9 @@
                     
                     <form id="registerForm" class="register-form" action="{% url "users:registration" %}" method="post">
                         {% csrf_token %}
+                        {% if request.GET.next %}
+                            <input type="hidden" name="next" value={{ request.GET.next }}>
+                        {% endif %}
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="id_first_name" class="form-label">Имя</label>
